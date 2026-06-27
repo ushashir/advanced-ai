@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 17: AI Data Centres — Understanding AI — From Zero to Builder</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})()</script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../../index.html"><div class="book-title">Understanding AI</div><div class="book-subtitle">From Zero to Builder</div></a></div>
+    <nav>
+      <div class="nav-part"><a href="../toc.html">📖 Table of Contents</a><a href="../introduction.html">Introduction</a><a href="../about-author.html">About the Author</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 1 — What is AI?</div><a href="../part-1/chapter-1.html">Ch 1 · What is AI?</a><a href="../part-1/chapter-2.html">Ch 2 · History of AI</a><a href="../part-1/chapter-3.html">Ch 3 · AI in the Real World</a><a href="../part-1/exercises.html">Part 1 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 2 — Philosophy &amp; Ethics</div><a href="../part-2/chapter-4.html">Ch 4 · The Turing Test</a><a href="../part-2/chapter-5.html">Ch 5 · Consciousness &amp; AI</a><a href="../part-2/chapter-6.html">Ch 6 · Bias &amp; Fairness</a><a href="../part-2/chapter-7.html">Ch 7 · AI Safety</a><a href="../part-2/exercises.html">Part 2 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 3 — How AI Works</div><a href="../part-3/chapter-8.html">Ch 8 · Machine Learning</a><a href="../part-3/chapter-9.html">Ch 9 · Neural Networks</a><a href="../part-3/chapter-10.html">Ch 10 · LLMs</a><a href="../part-3/chapter-11.html">Ch 11 · Transformers</a><a href="../part-3/chapter-12.html">Ch 12 · Training a Model</a><a href="../part-3/exercises.html">Part 3 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 4 — Building with AI</div><a href="../part-4/chapter-13.html">Ch 13 · RAG</a><a href="../part-4/chapter-14.html">Ch 14 · AI Agents</a><a href="../part-4/chapter-15.html">Ch 15 · Prompt Engineering</a><a href="../part-4/chapter-16.html">Ch 16 · AI APIs &amp; SDKs</a><a href="../part-4/exercises.html">Part 4 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 5 — The AI World</div><a href="../part-5/chapter-17.html">Ch 17 · AI Data Centres</a><a href="../part-5/chapter-18.html">Ch 18 · Claude, ChatGPT &amp; Gemini</a><a href="../part-5/chapter-19.html">Ch 19 · Regulation &amp; Compliance</a><a href="../part-5/chapter-20.html">Ch 20 · The Future of AI</a><a href="../part-5/conclusion.html">Conclusion</a></div>
+    </nav>
+  </aside>
+
+  <div class="content-wrapper">
+    <main class="content">
+
+      <div class="chapter-header">
+        <div class="chapter-tag part-5">Part 5 · Chapter 17</div>
+        <h1>AI Data Centres — The Physical Infrastructure of Intelligence</h1>
+        <p class="chapter-intro">AI is not magic in the cloud. It runs on racks of specialized hardware in enormous buildings consuming as much electricity as small cities.</p>
+      </div>
+
+      <div class="learn-box">
+        <h4>What you'll learn</h4>
+        <ul>
+          <li>What makes an AI data centre different from a regular one</li>
+          <li>The GPU cluster: NVIDIA H100s, NVLink, InfiniBand</li>
+          <li>Power consumption — and why it is a geopolitical issue</li>
+          <li>Cooling infrastructure and water usage</li>
+          <li>The semiconductor supply chain: TSMC, ASML, CUDA</li>
+          <li>Africa's AI infrastructure gap — and what's being done</li>
+        </ul>
+      </div>
+
+      <h2>Not a Regular Data Centre</h2>
+      <p>
+        A traditional data centre runs web servers, databases, and applications — each server
+        uses a few hundred watts. An AI training cluster is fundamentally different:
+        a single NVIDIA H100 GPU draws up to 700 watts. Clusters of 10,000–100,000 GPUs
+        consume as much power as a medium-sized city.
+      </p>
+      <p>
+        Meta's AI Research SuperCluster (RSC) uses 16,000 NVIDIA A100 GPUs. Microsoft's
+        Azure AI supercomputer (for OpenAI) reportedly uses tens of thousands of A100s
+        and H100s. Google's TPU pods span even larger configurations.
+      </p>
+
+      <div class="box fun-fact">
+        <div class="box-title">🎉 Scale of Demand</div>
+        <p>
+          NVIDIA's H100 GPUs were selling for $40,000+ on secondary markets in 2023 with
+          months-long waiting lists. Tech giants were buying them by the tens of thousands.
+          NVIDIA's quarterly revenue grew from $7B to $26B in a single year (2023-2024) —
+          entirely driven by AI data centre demand.
+        </p>
+      </div>
+
+      <h2>The GPU Cluster Architecture</h2>
+      <p>
+        Inside a modern AI training cluster:
+      </p>
+      <ul>
+        <li><strong>GPU nodes:</strong> Each server (node) contains 8 H100 GPUs, each with 80GB HBM3 memory. Multiple nodes form a "pod."</li>
+        <li><strong>NVLink:</strong> NVIDIA's high-speed interconnect linking all 8 GPUs within a node into a unified pool — 900 GB/s bandwidth. Essential for model parallelism.</li>
+        <li><strong>InfiniBand:</strong> High-speed network (400 Gb/s) connecting nodes to each other. Communication speed between nodes is a primary bottleneck for distributed training.</li>
+        <li><strong>Shared storage:</strong> Parallel file systems (Lustre, GPFS) serving the training data to all nodes simultaneously. Must support reading terabytes per second.</li>
+      </ul>
+
+      <div class="diagram">
+Training Cluster Architecture:
+
+[GPU Node 1]──NVLink──[GPU Node 2]
+     |                     |
+  InfiniBand          InfiniBand
+     |                     |
+[Spine Switch Fabric] ←→ [Storage (Lustre)]
+     |
+[More GPU Nodes...]
+
+Each node: 8× H100 × 700W = 5.6kW per node
+1,000 nodes = 5.6 MW just for GPUs
+      </div>
+
+      <h2>Power and Cooling</h2>
+      <p>
+        Power is the defining constraint. A 10,000-GPU H100 cluster draws approximately 70 MW
+        of power — equivalent to powering 50,000 homes. This has real consequences:
+      </p>
+      <ul>
+        <li>AI companies are signing long-term power purchase agreements with utilities, often driving up electricity costs for other consumers.</li>
+        <li>Some data centres are being built adjacent to nuclear power plants or hydroelectric dams for reliable, high-density power.</li>
+        <li>Microsoft has announced plans to revive the Three Mile Island nuclear plant specifically for AI workloads.</li>
+        <li>Heat removal: liquid cooling is replacing air cooling at scale. Direct liquid cooling (DLC) runs coolant directly over GPU chips. Some centres use immersion cooling — submerging servers in dielectric fluid.</li>
+      </ul>
+      <p>
+        Water usage is a related concern. Evaporative cooling towers consume millions of gallons
+        per day. A single large AI data centre can use as much water as several thousand homes.
+      </p>
+
+      <h2>The Semiconductor Supply Chain</h2>
+      <p>
+        Every H100 GPU is the product of a global supply chain concentrated in a handful of
+        chokepoints:
+      </p>
+      <table>
+        <thead><tr><th>Company</th><th>Country</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>NVIDIA</td><td>USA</td><td>Designs GPU chips and the CUDA ecosystem</td></tr>
+          <tr><td>TSMC</td><td>Taiwan</td><td>Manufactures the chips (3nm/4nm process). No alternative at this scale.</td></tr>
+          <tr><td>ASML</td><td>Netherlands</td><td>Makes the EUV lithography machines TSMC uses. Only company in the world that can.</td></tr>
+          <tr><td>SK Hynix / Samsung</td><td>South Korea</td><td>HBM (High-Bandwidth Memory) stacked on the GPU die</td></tr>
+          <tr><td>CoWoS packaging</td><td>Taiwan (TSMC)</td><td>Advanced packaging that bonds GPU and HBM together</td></tr>
+        </tbody>
+      </table>
+      <p>
+        This concentration is why AI chip supply is a geopolitical issue. US export controls
+        (the "AI chip ban") restrict NVIDIA from selling its most advanced GPUs to China,
+        citing national security concerns. China is investing heavily in domestic alternatives
+        (Huawei Ascend, Biren), but remains 2–3 generations behind.
+      </p>
+
+      <h2>CUDA — The Invisible Lock-In</h2>
+      <p>
+        NVIDIA's dominance isn't just hardware — it's software. <strong>CUDA</strong>
+        (Compute Unified Device Architecture) is NVIDIA's parallel computing platform and API,
+        introduced in 2006. Almost all AI frameworks (PyTorch, TensorFlow, JAX) are built
+        on CUDA. The entire ML research community has 18 years of CUDA expertise.
+      </p>
+      <p>
+        AMD, Intel, and Google have competing products (ROCm, oneAPI, XLA), but CUDA's
+        ecosystem lead is enormous. This is why NVIDIA captures ~80% of the AI training
+        market despite competitors offering comparable hardware.
+      </p>
+
+      <div class="box tip">
+        <div class="box-title">💡 CUDA Documentation</div>
+        <p>
+          <a href="https://docs.nvidia.com/cuda/" target="_blank">docs.nvidia.com/cuda</a><br>
+          PyTorch (the dominant deep learning framework built on CUDA): <a href="https://pytorch.org/docs/" target="_blank">pytorch.org/docs</a>
+        </p>
+      </div>
+
+      <h2>Africa's AI Infrastructure Gap</h2>
+      <p>
+        As of 2025, Africa has a fraction of the world's data centre capacity despite
+        hosting 17% of the world's population. Key challenges:
+      </p>
+      <ul>
+        <li><strong>Power:</strong> Unreliable grid power in many regions. Nigeria's grid frequently under 5,000 MW for 220 million people. Data centres require uninterrupted power.</li>
+        <li><strong>Internet connectivity:</strong> Submarine cables reach major coastal cities, but inland connectivity remains limited and expensive.</li>
+        <li><strong>Cost:</strong> Cloud compute from AWS, Azure, and GCP is billed in USD and subject to currency risk. For startups in high-inflation economies, API costs that are trivial in USD can be significant locally.</li>
+      </ul>
+      <p>
+        Despite this, progress is happening: Microsoft announced $1B in data centre investment
+        in Africa (Kenya, South Africa, Nigeria). Google has opened a data centre in South Africa.
+        AWS is expanding in Cape Town. The Equiano submarine cable (Google) improves West African
+        connectivity significantly.
+      </p>
+
+      <div class="box key-term">
+        <div class="box-title">📚 Key Terms</div>
+        <p><strong>GPU Node:</strong> A server containing multiple GPUs connected by high-speed NVLink.</p>
+        <p><strong>InfiniBand:</strong> High-speed network interconnect for GPU-to-GPU communication across nodes in a cluster.</p>
+        <p><strong>CUDA:</strong> NVIDIA's parallel computing platform and API — the software ecosystem that runs on their GPUs.</p>
+        <p><strong>TSMC:</strong> Taiwan Semiconductor Manufacturing Company — fabless foundry that manufactures almost all advanced AI chips.</p>
+        <p><strong>PUE (Power Usage Effectiveness):</strong> Ratio of total data centre power to IT equipment power. 1.0 is perfect; major AI facilities target 1.1–1.2.</p>
+      </div>
+
+      <div class="summary">
+        <h4>Chapter Summary</h4>
+        <ul>
+          <li>AI data centres are specialized facilities: dense GPU clusters connected by ultra-high-speed NVLink and InfiniBand, consuming tens to hundreds of megawatts.</li>
+          <li>NVIDIA H100s at ~700W each are the dominant training hardware. 10,000-GPU clusters draw ~70 MW — the power of a small city.</li>
+          <li>The AI chip supply chain runs through TSMC (manufacturing) and ASML (lithography) — highly concentrated in Taiwan and Netherlands.</li>
+          <li>CUDA's 18-year head start gives NVIDIA durable software ecosystem lock-in beyond just hardware performance.</li>
+          <li>Africa faces infrastructure gaps in power, connectivity, and local data centre capacity — but significant investment is beginning to close the gap.</li>
+        </ul>
+      </div>
+
+      <div class="exercises">
+        <h3>Exercises</h3>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 17.1 — Quiz</div>
+          <p>What is the name of NVIDIA's parallel computing platform that has become the de facto standard for AI model training?</p>
+          <div class="interactive-exercise">
+            <input type="text" id="q17-1" placeholder="..." />
+            <button onclick="checkAnswer('q17-1','out17-1','cuda', 'CUDA — Compute Unified Device Architecture. Introduced in 2006, now the foundation of almost all AI training.')">Check Answer</button>
+            <div class="exercise-output" id="out17-1"></div>
+          </div>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 17.2 — Infrastructure Audit</div>
+          <p>Research the electricity situation in your country: what is average grid reliability? What does a kilowatt-hour cost for commercial consumers? Could a data centre drawing 10 MW reliably operate there today? What would it take?</p>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 17.3 — Geopolitics</div>
+          <p>The US restricts NVIDIA's most advanced GPU exports to China. Argue both sides: (a) why this is a legitimate national security measure, (b) why it may be counterproductive or damaging to global AI development. What is the likely long-term effect on China's AI capability?</p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <a href="../part-4/exercises.html">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-title">Part 4 Exercises</span>
+        </a>
+        <a href="chapter-18.html" class="next">
+          <span class="nav-label">Next →</span>
+          <span class="nav-title">Chapter 18: Claude, ChatGPT &amp; Gemini</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+</div>
+<button class="menu-btn" aria-label="Open menu">☰</button>
+<script src="../../assets/nav.js"></script>
+</body>
+</html>

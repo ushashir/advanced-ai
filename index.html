@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Understanding AI — From Zero to Builder — Ushahemba Shir</title>
+  <meta name="description" content="A beginner-friendly guide to AI — covering what AI is, its history, ethics, LLMs, neural networks, RAG, agents, APIs, and how to build with it. Written by Ushahemba Shir.">
+
+  <meta property="og:type" content="book">
+  <meta property="og:title" content="Understanding AI — From Zero to Builder — Ushahemba Shir">
+  <meta property="og:description" content="A beginner-friendly guide to AI — from the basics to building real AI applications.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Understanding AI — From Zero to Builder — Ushahemba Shir">
+  <meta name="twitter:description" content="A beginner-friendly guide to AI — from the basics to building real AI applications.">
+
+  <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})()</script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+
+    body {
+      min-height: 100vh;
+      background: #0f0a1e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      padding: 2rem 1rem;
+    }
+
+    [data-theme="dark"] body { background: #07040f; }
+
+    .cover-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .book-header {
+      color: white;
+    }
+
+    .book-badge {
+      display: inline-block;
+      background: #06b6d4;
+      color: #0f0a1e;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .book-title-main {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .book-subtitle-main {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.65);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .book-author {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0;
+    }
+
+    .book-author a {
+      color: #06b6d4;
+      text-decoration: none;
+    }
+
+    .book-desc {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.65;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .cover-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #7c3aed;
+      color: white;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.8rem 2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      box-shadow: 0 4px 16px rgba(124,58,237,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(124,58,237,0.5);
+      text-decoration: none;
+      color: white;
+      background: #5b21b6;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: rgba(6,182,212,0.85);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 100px;
+      text-decoration: none;
+      border: 1px solid rgba(6,182,212,0.35);
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-outline:hover {
+      border-color: rgba(6,182,212,0.75);
+      color: #06b6d4;
+      text-decoration: none;
+    }
+
+    .chapters-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      width: 100%;
+      text-align: left;
+    }
+
+    .part-preview {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .part-preview strong {
+      color: rgba(255,255,255,0.9);
+      display: block;
+      margin-bottom: 0.15rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(to right, #7c3aed, #06b6d4);
+      border-radius: 2px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="cover-wrapper">
+    <div class="book-header">
+      <div class="book-badge">Free Online Book</div>
+      <div class="book-title-main">Understanding AI</div>
+      <div class="book-subtitle-main">From Zero to Builder</div>
+      <p class="book-author">By <a href="src/chapters/about-author.html">Ushahemba Shir</a> · Senior Software Developer, Lagos</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="book-desc">
+      A beginner-friendly guide to Artificial Intelligence — from "what even is AI?" to building real applications with LLMs, RAG pipelines, and AI agents. No jargon without explanation. No hype without context.
+    </p>
+
+    <div class="cover-actions">
+      <a href="src/chapters/toc.html" class="btn-primary">📖 Read the Book →</a>
+      <a href="src/chapters/about-author.html" class="btn-outline">About the Author</a>
+    </div>
+
+    <div class="chapters-preview">
+      <div class="part-preview"><strong>Part 1 — What is AI?</strong>Definitions, history, and AI in the real world today.</div>
+      <div class="part-preview"><strong>Part 2 — Philosophy &amp; Ethics</strong>The Turing Test, consciousness, bias, and AI safety.</div>
+      <div class="part-preview"><strong>Part 3 — How AI Works</strong>Machine learning, neural networks, LLMs, transformers, and training.</div>
+      <div class="part-preview"><strong>Part 4 — Building with AI</strong>RAG, agents, prompt engineering, and AI APIs.</div>
+      <div class="part-preview"><strong>Part 5 — The AI World</strong>Data centres, model comparisons, regulation, and the future.</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 9: Neural Networks — Understanding AI — From Zero to Builder</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})()</script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../../index.html"><div class="book-title">Understanding AI</div><div class="book-subtitle">From Zero to Builder</div></a></div>
+    <nav>
+      <div class="nav-part"><a href="../toc.html">📖 Table of Contents</a><a href="../introduction.html">Introduction</a><a href="../about-author.html">About the Author</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 1 — What is AI?</div><a href="../part-1/chapter-1.html">Ch 1 · What is AI?</a><a href="../part-1/chapter-2.html">Ch 2 · History of AI</a><a href="../part-1/chapter-3.html">Ch 3 · AI in the Real World</a><a href="../part-1/exercises.html">Part 1 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 2 — Philosophy &amp; Ethics</div><a href="../part-2/chapter-4.html">Ch 4 · The Turing Test</a><a href="../part-2/chapter-5.html">Ch 5 · Consciousness &amp; AI</a><a href="../part-2/chapter-6.html">Ch 6 · Bias &amp; Fairness</a><a href="../part-2/chapter-7.html">Ch 7 · AI Safety</a><a href="../part-2/exercises.html">Part 2 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 3 — How AI Works</div><a href="../part-3/chapter-8.html">Ch 8 · Machine Learning</a><a href="../part-3/chapter-9.html">Ch 9 · Neural Networks</a><a href="../part-3/chapter-10.html">Ch 10 · LLMs</a><a href="../part-3/chapter-11.html">Ch 11 · Transformers</a><a href="../part-3/chapter-12.html">Ch 12 · Training a Model</a><a href="../part-3/exercises.html">Part 3 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 4 — Building with AI</div><a href="../part-4/chapter-13.html">Ch 13 · RAG</a><a href="../part-4/chapter-14.html">Ch 14 · AI Agents</a><a href="../part-4/chapter-15.html">Ch 15 · Prompt Engineering</a><a href="../part-4/chapter-16.html">Ch 16 · AI APIs &amp; SDKs</a><a href="../part-4/exercises.html">Part 4 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 5 — The AI World</div><a href="../part-5/chapter-17.html">Ch 17 · AI Data Centres</a><a href="../part-5/chapter-18.html">Ch 18 · Claude, ChatGPT &amp; Gemini</a><a href="../part-5/chapter-19.html">Ch 19 · Regulation &amp; Compliance</a><a href="../part-5/chapter-20.html">Ch 20 · The Future of AI</a><a href="../part-5/conclusion.html">Conclusion</a></div>
+    </nav>
+  </aside>
+
+  <div class="content-wrapper">
+    <main class="content">
+
+      <div class="chapter-header">
+        <div class="chapter-tag part-3">Part 3 · Chapter 9</div>
+        <h1>Neural Networks — Inspired by the Brain</h1>
+        <p class="chapter-intro">The human brain has 86 billion neurons. Modern AI has billions of artificial ones — and they work surprisingly similarly.</p>
+      </div>
+
+      <div class="learn-box">
+        <h4>What you'll learn</h4>
+        <ul>
+          <li>The biological inspiration for artificial neural networks</li>
+          <li>What a perceptron is and how it computes</li>
+          <li>Layers, weights, biases, and activation functions</li>
+          <li>How backpropagation teaches a network to learn</li>
+          <li>CNNs for images and RNNs for sequences</li>
+          <li>Why deep learning finally worked in 2012</li>
+        </ul>
+      </div>
+
+      <h2>The Biological Inspiration</h2>
+      <p>
+        A biological neuron receives electrical signals through branch-like structures
+        called dendrites, processes them in the cell body, and fires an output signal
+        down its axon if the combined input exceeds a threshold. This signal then passes
+        through synapses to the dendrites of other neurons. The strength of the synapse —
+        how easily the signal passes — is what learning changes.
+      </p>
+      <p>
+        In 1943, Warren McCulloch and Walter Pitts proposed a mathematical model of a neuron.
+        In 1958, Frank Rosenblatt built the first trainable version: the <strong>Perceptron</strong>.
+        The analogy is imperfect — artificial neurons are far simpler than biological ones —
+        but it provides a useful mental model.
+      </p>
+
+      <h2>The Perceptron — One Artificial Neuron</h2>
+      <p>
+        A perceptron receives multiple inputs, multiplies each by a <strong>weight</strong>
+        (how important that input is), sums them all, adds a <strong>bias</strong>
+        (an offset), and passes the result through an <strong>activation function</strong>
+        to produce an output:
+      </p>
+
+      <div class="diagram">
+Inputs:   x1, x2, x3
+Weights:  w1, w2, w3
+
+         (x1×w1) + (x2×w2) + (x3×w3) + bias
+                           ↓
+                  Activation Function
+                           ↓
+                         Output
+      </div>
+
+      <p>
+        The weights determine how much each input matters. The bias is like a baseline.
+        Together, they are the neuron's "parameters" — adjusted during training.
+      </p>
+
+      <h2>Layers: Input, Hidden, Output</h2>
+      <p>
+        A single perceptron can only classify linearly separable problems. Real problems
+        require networks of neurons organized in <strong>layers</strong>:
+      </p>
+      <ul>
+        <li><strong>Input layer:</strong> receives the raw data (pixel values, word embeddings, sensor readings)</li>
+        <li><strong>Hidden layers:</strong> intermediate layers that learn internal representations — patterns and features in the data</li>
+        <li><strong>Output layer:</strong> produces the prediction (a class probability, a number, a next word)</li>
+      </ul>
+
+      <div class="box analogy">
+        <div class="box-title">🎯 The Factory Pipeline</div>
+        <p>
+          Think of layers like stages in a factory pipeline. For an image of a cat:
+          the first layer detects edges (lines and boundaries). The second layer combines
+          edges into shapes (curves, corners). The third layer combines shapes into parts
+          (eyes, ears, whiskers). The final layer says "that's a cat." Each layer builds
+          on the previous one, creating increasingly abstract representations.
+        </p>
+      </div>
+
+      <h2>Activation Functions</h2>
+      <p>
+        Without activation functions, stacking linear transformations (weights and biases)
+        just produces another linear transformation — no matter how many layers you add.
+        Activation functions introduce <strong>non-linearity</strong>, allowing networks
+        to learn complex patterns.
+      </p>
+      <ul>
+        <li><strong>ReLU (Rectified Linear Unit):</strong> f(x) = max(0, x). The most common choice for hidden layers. Simple: if negative, output 0; if positive, output the value unchanged.</li>
+        <li><strong>Sigmoid:</strong> f(x) = 1 / (1 + e^(-x)). Squashes values to (0, 1). Used for binary classification outputs.</li>
+        <li><strong>Softmax:</strong> Converts a vector into a probability distribution summing to 1. Used for multi-class classification outputs.</li>
+      </ul>
+
+      <h2>Backpropagation — How Networks Learn</h2>
+      <p>
+        Training a neural network is the process of finding weights that minimize the loss
+        (prediction error). <strong>Backpropagation</strong> is the algorithm that makes
+        this possible:
+      </p>
+      <ol>
+        <li><strong>Forward pass:</strong> Input data flows through the network, layer by layer, to produce a prediction.</li>
+        <li><strong>Compute loss:</strong> Compare the prediction to the correct answer and calculate the error.</li>
+        <li><strong>Backward pass:</strong> Using calculus (the chain rule), calculate how much each weight contributed to the error. This gives a gradient — the direction and size of change needed.</li>
+        <li><strong>Update weights:</strong> Adjust each weight slightly in the direction that reduces the error (gradient descent).</li>
+        <li><strong>Repeat</strong> for thousands of examples and many iterations.</li>
+      </ol>
+
+      <div class="box analogy">
+        <div class="box-title">🎯 The Relay Race Coach</div>
+        <p>
+          Backpropagation is like a relay race coach analysing a loss. The team lost.
+          The coach reviews the race and figures out: who was slowest? How much did each
+          runner contribute to the overall time lost? Then tells each runner exactly
+          how much to improve. That targeted feedback — flowing backward through the team
+          from finish to start — is backpropagation. Every weight is a runner; the coach
+          is the gradient calculation.
+        </p>
+      </div>
+
+      <h2>Deep Learning — Going Deeper</h2>
+      <p>
+        <strong>Deep learning</strong> simply means neural networks with many hidden layers
+        — "deep" refers to the number of layers, not to profundity. A network with 2 layers
+        is shallow; with 50 or 1,000 layers, it's deep. More layers allow the network to
+        learn increasingly abstract representations.
+      </p>
+      <p>
+        This was known in theory for decades. What changed in 2012: hardware (GPUs) that
+        could train deep networks in reasonable time, datasets large enough to prevent overfitting
+        in deep networks, and algorithmic improvements (ReLU activations, better weight
+        initialization, dropout regularization).
+      </p>
+
+      <h2>CNNs — Convolutional Neural Networks</h2>
+      <p>
+        Standard networks treat each pixel independently — they don't know that pixels near
+        each other are related. <strong>Convolutional Neural Networks (CNNs)</strong> solve
+        this with a <em>convolution</em> operation: a small filter slides across the image,
+        computing a dot product at each position. This detects local patterns (edges, textures)
+        that repeat across the image, using far fewer parameters.
+      </p>
+      <p>
+        CNNs power almost all image AI: face recognition, object detection, medical imaging,
+        autonomous vehicles. AlexNet (2012) was a CNN.
+      </p>
+
+      <h2>RNNs and LSTMs — Networks for Sequences</h2>
+      <p>
+        Standard networks treat each input independently. But language has dependencies:
+        "The dog bit the man because <em>it</em> was angry" — "it" refers to "dog," not "man."
+        <strong>Recurrent Neural Networks (RNNs)</strong> maintain a "hidden state" that passes
+        information from one step to the next, allowing them to handle sequences.
+      </p>
+      <p>
+        RNNs had a major limitation: the "vanishing gradient problem" — information about
+        early inputs gradually disappears through many time steps. <strong>LSTMs
+        (Long Short-Term Memory)</strong> networks addressed this with a gating mechanism
+        that explicitly controls what to remember and what to forget.
+      </p>
+      <p>
+        LSTMs were state-of-the-art for NLP until 2017 — then the Transformer (Chapter 11)
+        made them mostly obsolete by handling long-range dependencies much more effectively.
+      </p>
+
+      <div class="box research">
+        <div class="box-title">📄 Key Paper</div>
+        <p>
+          "Learning representations by back-propagating errors" — Rumelhart, Hinton &amp; Williams (1986).
+          The paper that popularized backpropagation. This is the algorithm that makes deep learning training possible.
+        </p>
+      </div>
+
+      <div class="box key-term">
+        <div class="box-title">📚 Key Terms</div>
+        <p><strong>Perceptron:</strong> A single artificial neuron — the basic unit of a neural network.</p>
+        <p><strong>Weight:</strong> A learnable parameter determining how much an input contributes to a neuron's output.</p>
+        <p><strong>Activation Function:</strong> A mathematical function that introduces non-linearity. ReLU is the most common.</p>
+        <p><strong>Backpropagation:</strong> The algorithm for computing gradients and updating weights during training.</p>
+        <p><strong>CNN:</strong> Convolutional Neural Network — specialized for grid-structured data like images.</p>
+        <p><strong>LSTM:</strong> Long Short-Term Memory — a type of RNN with gating mechanisms for long sequences.</p>
+      </div>
+
+      <div class="summary">
+        <h4>Chapter Summary</h4>
+        <ul>
+          <li>Artificial neurons are loosely inspired by biological neurons: they receive inputs, apply weights, sum, apply an activation function, and output a value.</li>
+          <li>Networks have layers: input, hidden (multiple), and output. More hidden layers = deeper learning of abstract patterns.</li>
+          <li>Backpropagation computes gradients to adjust weights — it's the engine of learning in neural networks.</li>
+          <li>ReLU activation functions allow deep networks to train effectively by avoiding the vanishing gradient in earlier functions like sigmoid.</li>
+          <li>CNNs are specialized for images; LSTMs for sequences. Both have been largely superseded for language tasks by Transformers (Chapter 11).</li>
+          <li>Deep learning worked in 2012 because of three convergences: big data, GPUs, and better algorithms.</li>
+        </ul>
+      </div>
+
+      <div class="exercises">
+        <h3>Exercises</h3>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 9.1 — Explain</div>
+          <p>Without looking at the chapter, explain backpropagation in your own words using an analogy of your choosing. What is the "error"? What are the "weights"? What does "going backward" mean?</p>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 9.2 — Quiz</div>
+          <p>What is the activation function defined as f(x) = max(0, x)?</p>
+          <div class="interactive-exercise">
+            <input type="text" id="q9-2" placeholder="Name of activation function..." />
+            <button onclick="checkAnswer('q9-2','out9-2','relu', 'ReLU = Rectified Linear Unit. The most widely used activation function in hidden layers.')">Check Answer</button>
+            <div class="exercise-output" id="out9-2"></div>
+          </div>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 9.3 — Diagram</div>
+          <p>Draw a simple neural network with 3 inputs, 1 hidden layer with 4 neurons, and 2 outputs. Label the layers. How many weights does this network have (count connections)?</p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <a href="chapter-8.html">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-title">Chapter 8: Machine Learning</span>
+        </a>
+        <a href="chapter-10.html" class="next">
+          <span class="nav-label">Next →</span>
+          <span class="nav-title">Chapter 10: Large Language Models</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+</div>
+<button class="menu-btn" aria-label="Open menu">☰</button>
+<script src="../../assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 8: Machine Learning — Understanding AI — From Zero to Builder</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})()</script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../../index.html"><div class="book-title">Understanding AI</div><div class="book-subtitle">From Zero to Builder</div></a></div>
+    <nav>
+      <div class="nav-part"><a href="../toc.html">📖 Table of Contents</a><a href="../introduction.html">Introduction</a><a href="../about-author.html">About the Author</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 1 — What is AI?</div><a href="../part-1/chapter-1.html">Ch 1 · What is AI?</a><a href="../part-1/chapter-2.html">Ch 2 · History of AI</a><a href="../part-1/chapter-3.html">Ch 3 · AI in the Real World</a><a href="../part-1/exercises.html">Part 1 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 2 — Philosophy &amp; Ethics</div><a href="../part-2/chapter-4.html">Ch 4 · The Turing Test</a><a href="../part-2/chapter-5.html">Ch 5 · Consciousness &amp; AI</a><a href="../part-2/chapter-6.html">Ch 6 · Bias &amp; Fairness</a><a href="../part-2/chapter-7.html">Ch 7 · AI Safety</a><a href="../part-2/exercises.html">Part 2 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 3 — How AI Works</div><a href="../part-3/chapter-8.html">Ch 8 · Machine Learning</a><a href="../part-3/chapter-9.html">Ch 9 · Neural Networks</a><a href="../part-3/chapter-10.html">Ch 10 · LLMs</a><a href="../part-3/chapter-11.html">Ch 11 · Transformers</a><a href="../part-3/chapter-12.html">Ch 12 · Training a Model</a><a href="../part-3/exercises.html">Part 3 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 4 — Building with AI</div><a href="../part-4/chapter-13.html">Ch 13 · RAG</a><a href="../part-4/chapter-14.html">Ch 14 · AI Agents</a><a href="../part-4/chapter-15.html">Ch 15 · Prompt Engineering</a><a href="../part-4/chapter-16.html">Ch 16 · AI APIs &amp; SDKs</a><a href="../part-4/exercises.html">Part 4 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 5 — The AI World</div><a href="../part-5/chapter-17.html">Ch 17 · AI Data Centres</a><a href="../part-5/chapter-18.html">Ch 18 · Claude, ChatGPT &amp; Gemini</a><a href="../part-5/chapter-19.html">Ch 19 · Regulation &amp; Compliance</a><a href="../part-5/chapter-20.html">Ch 20 · The Future of AI</a><a href="../part-5/conclusion.html">Conclusion</a></div>
+    </nav>
+  </aside>
+
+  <div class="content-wrapper">
+    <main class="content">
+
+      <div class="chapter-header">
+        <div class="chapter-tag part-3">Part 3 · Chapter 8</div>
+        <h1>Machine Learning — Teaching by Example</h1>
+        <p class="chapter-intro">Traditional programming tells a computer what to do. Machine learning shows a computer examples and lets it figure out the rules itself.</p>
+      </div>
+
+      <div class="learn-box">
+        <h4>What you'll learn</h4>
+        <ul>
+          <li>The fundamental difference between traditional programming and machine learning</li>
+          <li>The three types of machine learning: supervised, unsupervised, and reinforcement</li>
+          <li>Features, labels, and the training loop</li>
+          <li>Overfitting and underfitting — the Goldilocks problem</li>
+          <li>Common algorithms and evaluation metrics</li>
+          <li>A working code example using Python and scikit-learn</li>
+        </ul>
+      </div>
+
+      <h2>The Old Way vs the New Way</h2>
+      <p>
+        In traditional programming, a human writes the rules. You want to detect spam?
+        You write: "If the email contains 'CLICK HERE NOW' in all caps AND contains the word
+        'FREE' AND comes from an unknown sender, mark it as spam." The rules are explicit,
+        readable, and you can trace every decision.
+      </p>
+      <p>
+        The problem: real-world rules are too complex, too numerous, and too dynamic to write
+        by hand. Spam changes every week. Fraudsters adapt. What counts as offensive speech
+        varies by context, culture, and intent.
+      </p>
+      <p>
+        Machine learning inverts this. Instead of writing rules, you provide examples:
+        "here are 10,000 emails labelled spam, here are 10,000 labelled not-spam."
+        The algorithm finds the rules itself — extracting patterns from the data.
+        You don't know exactly what rules it learned. But you can measure how accurate it is.
+      </p>
+
+      <div class="diagram">
+Traditional programming:
+  Rules + Data → Answers
+
+Machine learning:
+  Data + Answers (labels) → Rules (model)
+  Model + New Data → New Answers
+      </div>
+
+      <div class="box analogy">
+        <div class="box-title">🎯 The Spam Employee</div>
+        <p>
+          Teaching a machine to classify emails as spam is like training a new employee to
+          spot suspicious messages. You don't give them a rulebook — you show them 10,000
+          examples: "this one is spam, this one isn't, this one is, this one isn't."
+          After enough examples, they develop an intuition for what spam looks like. They
+          can't always explain their reasoning, but they get it right most of the time.
+          That's supervised learning.
+        </p>
+      </div>
+
+      <h2>The Three Types of Machine Learning</h2>
+
+      <h3>1. Supervised Learning</h3>
+      <p>
+        You provide labelled examples: each input comes with the correct output.
+        The algorithm learns to map inputs to outputs.
+      </p>
+      <ul>
+        <li><strong>Classification:</strong> predict a category (spam/not-spam, cat/dog, disease/healthy)</li>
+        <li><strong>Regression:</strong> predict a number (house price, stock price, temperature)</li>
+      </ul>
+      <p>Examples: image recognition, spam detection, credit scoring, medical diagnosis.</p>
+
+      <h3>2. Unsupervised Learning</h3>
+      <p>
+        No labels — the algorithm finds structure in the data without being told what to look for.
+      </p>
+      <ul>
+        <li><strong>Clustering:</strong> group similar data points (customer segments, document topics)</li>
+        <li><strong>Dimensionality reduction:</strong> compress data while keeping key structure</li>
+        <li><strong>Anomaly detection:</strong> find data points that don't fit the pattern</li>
+      </ul>
+      <p>Examples: customer segmentation, recommendation systems, fraud detection.</p>
+
+      <h3>3. Reinforcement Learning</h3>
+      <p>
+        An agent takes actions in an environment, receives rewards or penalties, and learns
+        to maximize cumulative reward. No pre-labelled data — it learns from experience.
+      </p>
+      <p>
+        This is how AlphaGo learned to play Go, how robots learn to walk, and how recommendation
+        algorithms learn which content keeps you watching. RLHF (Chapter 7) is also a form of
+        reinforcement learning.
+      </p>
+
+      <h2>Features and Labels</h2>
+      <p>
+        In supervised learning:
+      </p>
+      <ul>
+        <li><strong>Features (inputs):</strong> the measurable properties of each data point. For an email: word frequencies, sender reputation, time sent. For a house: size, location, number of bedrooms.</li>
+        <li><strong>Labels (outputs):</strong> what you're predicting. Spam/not-spam. House price. Disease present/absent.</li>
+      </ul>
+      <p>
+        <strong>Feature engineering</strong> — deciding which features to use and how to represent them —
+        was the dominant skill in ML for decades. With deep learning, models now learn features
+        automatically from raw data.
+      </p>
+
+      <h2>The Training Loop</h2>
+      <p>
+        Training a model is an iterative process:
+      </p>
+      <ol>
+        <li>Make a prediction on a training example.</li>
+        <li>Compare the prediction to the correct label — compute the <strong>loss</strong> (error).</li>
+        <li>Use the loss to adjust the model's internal parameters (weights) to reduce error next time.</li>
+        <li>Repeat for thousands or millions of examples.</li>
+      </ol>
+      <p>
+        The loss function measures how wrong the model is. The optimizer (usually gradient descent
+        or Adam) determines how to adjust weights. Over many iterations, the model improves.
+      </p>
+
+      <h2>Overfitting and Underfitting</h2>
+      <p>
+        Two classic failure modes:
+      </p>
+      <ul>
+        <li>
+          <strong>Overfitting:</strong> The model memorizes the training data — including its noise and quirks —
+          rather than learning generalizable patterns. It performs brilliantly on training data and
+          terribly on new data. Like a student who memorizes past exam questions but can't answer
+          new questions.
+        </li>
+        <li>
+          <strong>Underfitting:</strong> The model is too simple to capture the real patterns.
+          It performs poorly on both training data and new data. Like a student who hasn't studied
+          enough.
+        </li>
+      </ul>
+      <p>
+        The solution: split your data into <strong>training, validation, and test sets</strong>.
+        Train on training data. Tune on validation. Evaluate only once on test — to get an
+        honest estimate of real-world performance.
+      </p>
+
+      <h2>Common Algorithms</h2>
+      <table>
+        <thead><tr><th>Algorithm</th><th>Use Case</th><th>Key Idea</th></tr></thead>
+        <tbody>
+          <tr><td>Linear Regression</td><td>Predict a number</td><td>Fit a line through data points</td></tr>
+          <tr><td>Logistic Regression</td><td>Binary classification</td><td>Linear model with sigmoid output</td></tr>
+          <tr><td>Decision Tree</td><td>Classification or regression</td><td>Series of if/else splits on features</td></tr>
+          <tr><td>Random Forest</td><td>Classification or regression</td><td>Ensemble of many decision trees</td></tr>
+          <tr><td>Support Vector Machine</td><td>Classification</td><td>Find the widest margin between classes</td></tr>
+          <tr><td>Neural Network</td><td>Almost anything</td><td>Layered interconnected nodes (next chapter)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>A Working Code Example</h2>
+      <p>
+        Here is a complete machine learning example using Python's scikit-learn library.
+        We'll train a model on the famous Iris dataset — flower measurements used to
+        classify three species.
+      </p>
+      <pre><code><span class="cmt"># Step 1: Import what we need</span>
+<span class="kw">from</span> <span class="var">sklearn.datasets</span> <span class="kw">import</span> <span class="fn">load_iris</span>
+<span class="kw">from</span> <span class="var">sklearn.ensemble</span> <span class="kw">import</span> <span class="fn">RandomForestClassifier</span>
+<span class="kw">from</span> <span class="var">sklearn.model_selection</span> <span class="kw">import</span> <span class="fn">train_test_split</span>
+
+<span class="cmt"># Step 2: Load data — X = features, y = labels</span>
+<span class="var">X</span>, <span class="var">y</span> <span class="op">=</span> <span class="fn">load_iris</span>(return_X_y<span class="op">=</span><span class="kw">True</span>)
+
+<span class="cmt"># Step 3: Split into training set (80%) and test set (20%)</span>
+<span class="var">X_train</span>, <span class="var">X_test</span>, <span class="var">y_train</span>, <span class="var">y_test</span> <span class="op">=</span> <span class="fn">train_test_split</span>(
+    <span class="var">X</span>, <span class="var">y</span>, test_size<span class="op">=</span><span class="num">0.2</span>, random_state<span class="op">=</span><span class="num">42</span>
+)
+
+<span class="cmt"># Step 4: Create the model</span>
+<span class="var">model</span> <span class="op">=</span> <span class="fn">RandomForestClassifier</span>(n_estimators<span class="op">=</span><span class="num">100</span>)
+
+<span class="cmt"># Step 5: Train it — show it the training examples</span>
+<span class="var">model</span>.<span class="fn">fit</span>(<span class="var">X_train</span>, <span class="var">y_train</span>)
+
+<span class="cmt"># Step 6: Evaluate on unseen test data</span>
+<span class="var">accuracy</span> <span class="op">=</span> <span class="var">model</span>.<span class="fn">score</span>(<span class="var">X_test</span>, <span class="var">y_test</span>)
+<span class="fn">print</span>(<span class="str">f"Accuracy: {accuracy:.2%}"</span>)
+<span class="cmt"># Output: Accuracy: 97.00% (typical result)</span></code></pre>
+
+      <p>
+        What each line does: we load 150 flower measurements labelled with one of three
+        species. We split them 80/20 into training and test data. We create a Random Forest
+        (100 decision trees voting together). We train it. We test it on the 20% it never
+        saw — and it correctly classifies 97% of them.
+      </p>
+
+      <h2>Evaluation Metrics</h2>
+      <ul>
+        <li><strong>Accuracy:</strong> What percentage of predictions are correct? Simple but misleading if classes are imbalanced (99% accuracy on a dataset that's 99% "not fraud" is useless).</li>
+        <li><strong>Precision:</strong> Of all positive predictions, what fraction were actually positive? (Avoiding false alarms)</li>
+        <li><strong>Recall:</strong> Of all actual positives, what fraction did we catch? (Avoiding misses)</li>
+        <li><strong>F1 Score:</strong> Harmonic mean of precision and recall — balances both.</li>
+        <li><strong>RMSE:</strong> Root Mean Square Error — for regression problems, average prediction error.</li>
+      </ul>
+
+      <div class="box tip">
+        <div class="box-title">💡 Learn More</div>
+        <p>
+          Best starting points for hands-on machine learning:
+        </p>
+        <ul>
+          <li>fast.ai Practical Deep Learning: <a href="https://www.fast.ai/" target="_blank">fast.ai</a></li>
+          <li>Google ML Crash Course: <a href="https://developers.google.com/machine-learning/crash-course" target="_blank">developers.google.com/machine-learning/crash-course</a></li>
+        </ul>
+      </div>
+
+      <div class="box key-term">
+        <div class="box-title">📚 Key Terms</div>
+        <p><strong>Supervised Learning:</strong> Training with labelled examples (input + correct output).</p>
+        <p><strong>Unsupervised Learning:</strong> Finding patterns in data without labels.</p>
+        <p><strong>Reinforcement Learning:</strong> An agent learns by trial and error with reward signals.</p>
+        <p><strong>Features:</strong> The input variables fed to a model.</p>
+        <p><strong>Loss Function:</strong> Measures the error between prediction and correct answer.</p>
+        <p><strong>Overfitting:</strong> Model memorizes training data but fails to generalize.</p>
+      </div>
+
+      <div class="summary">
+        <h4>Chapter Summary</h4>
+        <ul>
+          <li>Machine learning inverts traditional programming: instead of writing rules, you give examples and the algorithm finds the rules.</li>
+          <li>Three types: supervised (labelled examples), unsupervised (find patterns), reinforcement (learn from reward signals).</li>
+          <li>The training loop: predict → compute loss → adjust weights → repeat.</li>
+          <li>Overfitting (memorizing) and underfitting (too simple) are the two classic failure modes. Use train/validation/test splits to detect them.</li>
+          <li>Evaluation metrics (accuracy, precision, recall, F1) each capture different aspects of performance — choose based on what matters for your problem.</li>
+        </ul>
+      </div>
+
+      <div class="exercises">
+        <h3>Exercises</h3>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 8.1 — Classify</div>
+          <p>For each of the following, identify which type of ML it likely uses (supervised, unsupervised, or reinforcement): (a) Netflix recommendations, (b) Google Translate, (c) a chess engine that learns by playing itself, (d) anomaly detection in server logs, (e) handwriting recognition.</p>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 8.2 — Quiz</div>
+          <p>What do we call the scenario where a model performs excellently on training data but poorly on new, unseen data?</p>
+          <div class="interactive-exercise">
+            <input type="text" id="q8-2" placeholder="..." />
+            <button onclick="checkAnswer('q8-2','out8-2','overfitting')">Check Answer</button>
+            <div class="exercise-output" id="out8-2"></div>
+          </div>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 8.3 — Code</div>
+          <p>If you have Python installed, run the code example from this chapter. What accuracy do you get? Try changing <code>n_estimators</code> to 10 and then to 500. Does accuracy change?</p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <a href="../part-2/exercises.html">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-title">Part 2 Exercises</span>
+        </a>
+        <a href="chapter-9.html" class="next">
+          <span class="nav-label">Next →</span>
+          <span class="nav-title">Chapter 9: Neural Networks</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+</div>
+<button class="menu-btn" aria-label="Open menu">☰</button>
+<script src="../../assets/nav.js"></script>
+</body>
+</html>

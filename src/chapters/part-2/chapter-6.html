@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 6: Bias &amp; Fairness — Understanding AI — From Zero to Builder</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})()</script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../../index.html"><div class="book-title">Understanding AI</div><div class="book-subtitle">From Zero to Builder</div></a></div>
+    <nav>
+      <div class="nav-part"><a href="../toc.html">📖 Table of Contents</a><a href="../introduction.html">Introduction</a><a href="../about-author.html">About the Author</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 1 — What is AI?</div><a href="../part-1/chapter-1.html">Ch 1 · What is AI?</a><a href="../part-1/chapter-2.html">Ch 2 · History of AI</a><a href="../part-1/chapter-3.html">Ch 3 · AI in the Real World</a><a href="../part-1/exercises.html">Part 1 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 2 — Philosophy &amp; Ethics</div><a href="../part-2/chapter-4.html">Ch 4 · The Turing Test</a><a href="../part-2/chapter-5.html">Ch 5 · Consciousness &amp; AI</a><a href="../part-2/chapter-6.html">Ch 6 · Bias &amp; Fairness</a><a href="../part-2/chapter-7.html">Ch 7 · AI Safety</a><a href="../part-2/exercises.html">Part 2 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 3 — How AI Works</div><a href="../part-3/chapter-8.html">Ch 8 · Machine Learning</a><a href="../part-3/chapter-9.html">Ch 9 · Neural Networks</a><a href="../part-3/chapter-10.html">Ch 10 · LLMs</a><a href="../part-3/chapter-11.html">Ch 11 · Transformers</a><a href="../part-3/chapter-12.html">Ch 12 · Training a Model</a><a href="../part-3/exercises.html">Part 3 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 4 — Building with AI</div><a href="../part-4/chapter-13.html">Ch 13 · RAG</a><a href="../part-4/chapter-14.html">Ch 14 · AI Agents</a><a href="../part-4/chapter-15.html">Ch 15 · Prompt Engineering</a><a href="../part-4/chapter-16.html">Ch 16 · AI APIs &amp; SDKs</a><a href="../part-4/exercises.html">Part 4 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 5 — The AI World</div><a href="../part-5/chapter-17.html">Ch 17 · AI Data Centres</a><a href="../part-5/chapter-18.html">Ch 18 · Claude, ChatGPT &amp; Gemini</a><a href="../part-5/chapter-19.html">Ch 19 · Regulation &amp; Compliance</a><a href="../part-5/chapter-20.html">Ch 20 · The Future of AI</a><a href="../part-5/conclusion.html">Conclusion</a></div>
+    </nav>
+  </aside>
+
+  <div class="content-wrapper">
+    <main class="content">
+
+      <div class="chapter-header">
+        <div class="chapter-tag part-2">Part 2 · Chapter 6</div>
+        <h1>Bias, Fairness &amp; Representation in AI</h1>
+        <p class="chapter-intro">AI is only as fair as the data it was trained on — and the data reflects a world that is not always fair.</p>
+      </div>
+
+      <div class="learn-box">
+        <h4>What you'll learn</h4>
+        <ul>
+          <li>What AI bias is and where it comes from</li>
+          <li>Real examples of AI bias causing real harm</li>
+          <li>The different types of bias in AI systems</li>
+          <li>Why there is no single mathematical definition of fairness</li>
+          <li>What's being done — and the specific challenge for Africa</li>
+        </ul>
+      </div>
+
+      <h2>What is AI Bias?</h2>
+      <p>
+        AI bias occurs when an AI system produces systematically unfair, inaccurate, or
+        discriminatory results for certain groups of people. It's not about the AI being
+        malicious — machines don't have intentions. It's about the data, design choices,
+        and deployment context reflecting existing human inequalities.
+      </p>
+      <p>
+        Some documented examples:
+      </p>
+      <ul>
+        <li><strong>Facial recognition:</strong> MIT researcher Joy Buolamwini found that facial recognition systems from major tech companies had error rates of up to 34.7% for dark-skinned women, compared to 0.8% for light-skinned men. The systems had been trained primarily on datasets that overrepresented lighter-skinned faces.</li>
+        <li><strong>Hiring AI:</strong> Amazon built a recruiting tool in 2014 that learned to penalize resumes that included the word "women's" (as in "women's chess club"). The tool had been trained on historical hiring data from a male-dominated industry — and learned to replicate the bias.</li>
+        <li><strong>Predictive policing:</strong> AI tools that predict where crimes will occur, or which individuals are most likely to reoffend, have been found to disproportionately flag Black and minority communities — partly because they're trained on historical crime data that reflects biased policing patterns.</li>
+      </ul>
+
+      <div class="box analogy">
+        <div class="box-title">🎯 The One-Hospital Doctor</div>
+        <p>
+          Training AI on biased data is like training a new doctor by showing them only cases
+          from one hospital in one city — a hospital that primarily serves wealthy patients
+          of one ethnicity. The doctor would learn patterns that don't generalize. They might
+          miss symptoms common in other populations, misread presentations that look different
+          across demographics, or apply treatment protocols optimized for the wrong patient.
+          AI trained on non-representative data makes exactly the same kind of error — at scale,
+          automatically, and without knowing it's doing so.
+        </p>
+      </div>
+
+      <h2>The COMPAS Story</h2>
+      <p>
+        In 2016, investigative newsroom ProPublica published an analysis of <strong>COMPAS</strong>
+        (Correctional Offender Management Profiling for Alternative Sanctions) — a risk assessment
+        tool used in US courts to predict the likelihood that a defendant would reoffend.
+        Judges used COMPAS scores to inform decisions about bail, sentencing, and parole.
+      </p>
+      <p>
+        ProPublica found that COMPAS was almost twice as likely to falsely flag Black defendants
+        as higher risk (when they did not reoffend) and almost twice as likely to falsely flag
+        white defendants as lower risk (when they did reoffend). The algorithm, which used
+        race-correlated factors like zip code and employment history, encoded racial disparities
+        in the criminal justice system directly into its predictions — and those predictions then
+        influenced the system that created those disparities.
+      </p>
+      <p>
+        COMPAS's creator (Northpointe) disputed the analysis, and the case revealed something
+        important: there is no agreed definition of fairness, and different mathematical
+        definitions of fairness can be mutually incompatible.
+      </p>
+
+      <h2>Types of AI Bias</h2>
+      <ul>
+        <li><strong>Historical bias:</strong> The world has been unfair. Training data that reflects history will train AI to replicate that unfairness.</li>
+        <li><strong>Representation bias:</strong> When certain groups are underrepresented in training data, the model performs worse for those groups.</li>
+        <li><strong>Measurement bias:</strong> When the feature used as a proxy for what you care about is not measured the same way across groups.</li>
+        <li><strong>Aggregation bias:</strong> When a model trained on a combined population performs poorly for subgroups that behave differently.</li>
+        <li><strong>Deployment bias:</strong> When a model is used in a context different from what it was trained for — leading to failures in the new context.</li>
+      </ul>
+
+      <h2>The Impossibility of Perfect Fairness</h2>
+      <p>
+        Here is one of the most uncomfortable facts in AI ethics: there are multiple
+        mathematical definitions of fairness, and you cannot satisfy all of them simultaneously
+        when base rates differ between groups. This is sometimes called the
+        <strong>"impossibility theorem of fairness."</strong>
+      </p>
+      <p>
+        The three most common definitions:
+      </p>
+      <ul>
+        <li><strong>Demographic parity:</strong> The proportion of positive predictions should be equal across groups.</li>
+        <li><strong>Equalized odds:</strong> True positive rates and false positive rates should be equal across groups.</li>
+        <li><strong>Calibration:</strong> A score of 70% risk should mean 70% risk for all groups equally.</li>
+      </ul>
+      <p>
+        When base rates differ (e.g., different groups have different historical rates of
+        reoffending), you cannot satisfy all three simultaneously. Every choice involves
+        a value judgment about which kind of fairness matters most — and that is a political
+        and ethical decision, not a technical one.
+      </p>
+
+      <h2>What's Being Done</h2>
+      <p>
+        The field has developed tools and approaches to address bias:
+      </p>
+      <ul>
+        <li><strong>Fairness toolkits:</strong> IBM's AI Fairness 360, Google's What-If Tool, and Fairlearn provide frameworks for measuring and mitigating bias.</li>
+        <li><strong>Diverse training data:</strong> Actively seeking to include underrepresented groups in training datasets.</li>
+        <li><strong>Bias auditing:</strong> Third-party audits of AI systems before deployment, especially for high-stakes uses.</li>
+        <li><strong>Regulation:</strong> The EU AI Act requires bias testing for high-risk AI systems. The US EEOC has published guidance on AI in employment.</li>
+      </ul>
+
+      <h2>The Africa Context</h2>
+      <p>
+        The bias problem has a specific dimension for Africa. The vast majority of AI systems
+        are trained primarily on English-language text and images from Western internet sources.
+        The consequences:
+      </p>
+      <ul>
+        <li>Facial recognition performs worse on African faces — documented in multiple studies.</li>
+        <li>Language models have limited capability in African languages. A model that handles English brilliantly may be nearly useless in Yoruba, Hausa, Igbo, Swahili, Amharic, or any of the 2,000+ languages spoken across Africa.</li>
+        <li>Medical AI trained on data from American or European patients may not generalize to patients with different genetic backgrounds, disease patterns, or healthcare access levels.</li>
+        <li>Financial AI trained on Western banking data may fail to assess creditworthiness in contexts where most transactions are cash-based and undocumented.</li>
+      </ul>
+      <p>
+        <strong>Masakhane</strong> is a grassroots organization of African researchers working to
+        create NLP datasets and models for African languages. Their work is critical for ensuring
+        that the AI revolution does not systematically exclude a continent of 1.4 billion people.
+        <br>Learn more: <a href="https://www.masakhane.io/" target="_blank">masakhane.io</a>
+      </p>
+
+      <div class="box key-term">
+        <div class="box-title">📚 Key Terms</div>
+        <p><strong>AI Bias:</strong> Systematic errors in AI outputs that disadvantage certain groups.</p>
+        <p><strong>COMPAS:</strong> A risk assessment tool used in US courts that was found to have racial bias in its predictions.</p>
+        <p><strong>Demographic parity:</strong> A fairness criterion requiring equal positive prediction rates across groups.</p>
+        <p><strong>Representation bias:</strong> Bias that arises when training data underrepresents certain groups.</p>
+        <p><strong>Masakhane:</strong> A pan-African research initiative building NLP resources for African languages.</p>
+      </div>
+
+      <div class="summary">
+        <h4>Chapter Summary</h4>
+        <ul>
+          <li>AI bias occurs when systems produce unfair results for certain groups — typically due to biased training data, not malicious intent.</li>
+          <li>Documented examples include facial recognition failures for dark-skinned faces, hiring tools penalizing women, and criminal justice tools with racial bias.</li>
+          <li>COMPAS showed that AI tools in high-stakes domains can encode and amplify existing societal inequalities.</li>
+          <li>There is no single mathematical definition of fairness; different definitions are mutually incompatible when base rates differ.</li>
+          <li>African languages and faces are severely underrepresented in most AI training data — creating a specific equity challenge that organizations like Masakhane are working to address.</li>
+        </ul>
+      </div>
+
+      <div class="exercises">
+        <h3>Exercises</h3>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 6.1 — Identify</div>
+          <p>Think of an AI system you use regularly. What training data might it have been trained on? What groups might be underrepresented? What biases might result?</p>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 6.2 — Quiz</div>
+          <p>What is the name of the pan-African organization building NLP resources for African languages?</p>
+          <div class="interactive-exercise">
+            <input type="text" id="q6-2" placeholder="Organization name..." />
+            <button onclick="checkAnswer('q6-2','out6-2','masakhane')">Check Answer</button>
+            <div class="exercise-output" id="out6-2"></div>
+          </div>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 6.3 — Debate</div>
+          <p>The impossibility theorem says you can't satisfy all fairness definitions at once. If you were building a hiring AI, which definition of fairness would you prioritize, and why? Who should make this decision?</p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <a href="chapter-5.html">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-title">Chapter 5: Consciousness &amp; AI</span>
+        </a>
+        <a href="chapter-7.html" class="next">
+          <span class="nav-label">Next →</span>
+          <span class="nav-title">Chapter 7: AI Safety</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+</div>
+<button class="menu-btn" aria-label="Open menu">☰</button>
+<script src="../../assets/nav.js"></script>
+</body>
+</html>

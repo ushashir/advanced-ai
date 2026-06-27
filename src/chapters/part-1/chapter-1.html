@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 1: What is AI? — Understanding AI — From Zero to Builder</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})()</script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../../index.html"><div class="book-title">Understanding AI</div><div class="book-subtitle">From Zero to Builder</div></a></div>
+    <nav>
+      <div class="nav-part"><a href="../toc.html">📖 Table of Contents</a><a href="../introduction.html">Introduction</a><a href="../about-author.html">About the Author</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 1 — What is AI?</div><a href="../part-1/chapter-1.html">Ch 1 · What is AI?</a><a href="../part-1/chapter-2.html">Ch 2 · History of AI</a><a href="../part-1/chapter-3.html">Ch 3 · AI in the Real World</a><a href="../part-1/exercises.html">Part 1 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 2 — Philosophy &amp; Ethics</div><a href="../part-2/chapter-4.html">Ch 4 · The Turing Test</a><a href="../part-2/chapter-5.html">Ch 5 · Consciousness &amp; AI</a><a href="../part-2/chapter-6.html">Ch 6 · Bias &amp; Fairness</a><a href="../part-2/chapter-7.html">Ch 7 · AI Safety</a><a href="../part-2/exercises.html">Part 2 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 3 — How AI Works</div><a href="../part-3/chapter-8.html">Ch 8 · Machine Learning</a><a href="../part-3/chapter-9.html">Ch 9 · Neural Networks</a><a href="../part-3/chapter-10.html">Ch 10 · LLMs</a><a href="../part-3/chapter-11.html">Ch 11 · Transformers</a><a href="../part-3/chapter-12.html">Ch 12 · Training a Model</a><a href="../part-3/exercises.html">Part 3 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 4 — Building with AI</div><a href="../part-4/chapter-13.html">Ch 13 · RAG</a><a href="../part-4/chapter-14.html">Ch 14 · AI Agents</a><a href="../part-4/chapter-15.html">Ch 15 · Prompt Engineering</a><a href="../part-4/chapter-16.html">Ch 16 · AI APIs &amp; SDKs</a><a href="../part-4/exercises.html">Part 4 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 5 — The AI World</div><a href="../part-5/chapter-17.html">Ch 17 · AI Data Centres</a><a href="../part-5/chapter-18.html">Ch 18 · Claude, ChatGPT &amp; Gemini</a><a href="../part-5/chapter-19.html">Ch 19 · Regulation &amp; Compliance</a><a href="../part-5/chapter-20.html">Ch 20 · The Future of AI</a><a href="../part-5/conclusion.html">Conclusion</a></div>
+    </nav>
+  </aside>
+
+  <div class="content-wrapper">
+    <main class="content">
+
+      <div class="chapter-header">
+        <div class="chapter-tag part-1">Part 1 · Chapter 1</div>
+        <h1>What is Artificial Intelligence?</h1>
+        <p class="chapter-intro">A word used daily by billions of people — yet almost nobody can define it precisely.</p>
+      </div>
+
+      <div class="learn-box">
+        <h4>What you'll learn</h4>
+        <ul>
+          <li>The three common definitions of AI and why they all fall short</li>
+          <li>The difference between Narrow AI and General AI (AGI)</li>
+          <li>What superintelligence means and why people argue about it</li>
+          <li>What intelligence actually is — and why it's harder to define than it sounds</li>
+          <li>What AI definitively is not</li>
+        </ul>
+      </div>
+
+      <h2>The Word We Can't Define</h2>
+      <p>
+        Try this: ask five different people to define Artificial Intelligence. You will get
+        five different answers. Some will say "computers that think like humans." Some will
+        say "machine learning." Some will gesture vaguely at ChatGPT and say "you know,
+        that stuff." A computer science professor will give you a paragraph that uses
+        "heuristic" and "stochastic" in the same sentence.
+      </p>
+      <p>
+        Everybody uses the term. Almost nobody can define it.
+      </p>
+      <p>
+        This is not because people are lazy or careless. It is because AI is genuinely hard to
+        define. Consider: is a pocket calculator AI? It performs arithmetic faster than any human.
+        A chess engine? It beats world champions. A spam filter? It "learns" what emails you
+        don't want. A voice assistant that understands your sentence and books your calendar?
+        Where does automation end and intelligence begin?
+      </p>
+
+      <h2>The Standard Definition — and Its Problems</h2>
+      <p>
+        The most commonly cited definition is: <em>"the simulation of human intelligence processes
+        by computer systems."</em> This covers things like learning, reasoning, self-correction,
+        and perception.
+      </p>
+      <p>
+        The problem is that this definition is circular. It defines intelligence by reference
+        to human intelligence — but what is intelligence? We don't have a consensus scientific
+        definition for that either. We can observe it; we can test for it; we cannot agree
+        on what it fundamentally is.
+      </p>
+      <p>
+        A more practical definition: <strong>AI is software that performs tasks that would normally
+        require human-level judgment.</strong> This is still imprecise, but it's a more useful
+        working definition. Spam detection requires judgment (what counts as spam?). Medical
+        diagnosis requires judgment (what do these symptoms mean?). Writing a coherent essay
+        requires judgment. These are things AI can now do — imperfectly, but at a level that
+        was not possible from software a decade ago.
+      </p>
+
+      <div class="box analogy">
+        <div class="box-title">🎯 The Vehicle Analogy</div>
+        <p>
+          AI is like the word "vehicle." It covers bicycles, rocket ships, submarines, and shopping
+          trolleys. They all move things from one place to another, but they work completely
+          differently, are suited for completely different environments, and have nothing in common
+          mechanically. When someone says "we need a vehicle," the word alone tells you almost
+          nothing. When someone says "we need AI," the same problem applies.
+        </p>
+      </div>
+
+      <h2>Narrow AI — What We Actually Have</h2>
+      <p>
+        Almost all AI that exists today is <strong>Narrow AI</strong> (also called "Weak AI"
+        or "Artificial Narrow Intelligence" — ANI). Narrow AI is excellent at one specific
+        thing. It is not generally intelligent; it cannot transfer its skill to other domains.
+      </p>
+      <p>
+        Examples of narrow AI:
+      </p>
+      <ul>
+        <li>A chess engine — phenomenal at chess, useless at anything else</li>
+        <li>A spam filter — great at classifying email, cannot drive a car</li>
+        <li>A face recognition system — identifies faces, cannot understand speech</li>
+        <li>An image generation model — creates stunning images, cannot solve a math problem</li>
+        <li>A large language model (like ChatGPT or Claude) — conversational, code, reasoning... but still within the domain of text and language</li>
+      </ul>
+      <p>
+        Even the most impressive AI systems today are, fundamentally, narrow. GPT-4 is brilliant
+        at language tasks. But if you ask it to physically move an object in the real world,
+        it cannot. It has no body, no senses, no ability to interact with the physical world
+        except through text.
+      </p>
+
+      <h2>General AI (AGI) — What We Don't Have Yet</h2>
+      <p>
+        <strong>Artificial General Intelligence (AGI)</strong> is the theoretical next step:
+        an AI system that can learn to do any intellectual task that a human can. Not just play
+        chess — but play chess, and then switch to diagnosing a disease, and then switch to
+        writing a poem, and then learn how to drive, all using the same general intelligence.
+      </p>
+      <p>
+        We do not have AGI. The honest answer is that nobody knows exactly when or whether we
+        will have it. Some researchers think it is decades away. Some think it is years away.
+        Some think the current approach (scaling transformer models with more data and compute)
+        will get us there. Others think we need entirely new ideas.
+      </p>
+      <p>
+        What is not in serious dispute: the gap between narrow AI (what we have) and AGI
+        (what we don't have) is enormous. A chess engine cannot suddenly become a doctor.
+        ChatGPT cannot wake up one morning and decide to start a business. The skills do not
+        transfer.
+      </p>
+
+      <h2>Superintelligence — The Third Category</h2>
+      <p>
+        Beyond AGI is a theoretical category called <strong>superintelligence</strong>: an AI
+        that exceeds human intelligence across all domains — including the domain of building
+        better AI systems. Philosopher Nick Bostrom popularized this concept, and it is the
+        basis of most existential-risk arguments about AI.
+      </p>
+      <p>
+        The concern: if a superintelligent AI existed, and it could improve itself faster than
+        humans could understand or control it, the resulting situation might be impossible to
+        correct. This is sometimes called the "intelligence explosion" scenario.
+      </p>
+      <p>
+        Superintelligence is, as of now, firmly theoretical. We are not close to it in any
+        measurable way. But the question of how to prevent a future superintelligent AI from
+        causing harm — even accidentally — is the subject of serious research at organisations
+        like Anthropic, OpenAI, and DeepMind.
+      </p>
+
+      <h2>Intelligence is Relative</h2>
+      <p>
+        Here is something interesting to think about: a pigeon can navigate a city using
+        magnetic fields, visual landmarks, and memory — feats that would require impressive
+        engineering to replicate. Is a pigeon intelligent? Most people would say "not very."
+        A calculator can perform a trillion operations per second. Is a calculator intelligent?
+        Most people would say no.
+      </p>
+      <p>
+        What this reveals is that <em>we define intelligence in human terms</em>. "Intelligence"
+        means: doing what humans do, but faster or better. A calculator isn't intelligent
+        because it only does arithmetic — humans can do that too, if slowly. But if a machine
+        could tell a joke, write a novel, comfort a grieving friend, and negotiate a business
+        deal — then we'd call it intelligent, because those are deeply human activities.
+      </p>
+      <p>
+        This is worth keeping in mind throughout the book. AI is extraordinary partly because
+        it is getting better at <em>specifically human</em> things — conversation, reasoning,
+        creativity — not just numerical computation.
+      </p>
+
+      <h2>What AI Is NOT</h2>
+      <p>
+        Let's be explicit about common misconceptions:
+      </p>
+      <ul>
+        <li><strong>AI is not magic.</strong> Every AI system is software with a mathematical foundation. It can be studied, understood, and criticized.</li>
+        <li><strong>AI is not (usually) sentient.</strong> Current AI does not have subjective experiences. It does not "feel" anything in the way we do (though this gets philosophically complicated — see Chapter 5).</li>
+        <li><strong>AI is not conscious.</strong> As far as we can tell, current AI systems have no inner experience, awareness, or sense of self.</li>
+        <li><strong>AI is not infallible.</strong> AI systems make mistakes — sometimes confidently wrong ones. Never trust an AI output for anything important without verifying it.</li>
+        <li><strong>AI is not a single technology.</strong> It encompasses machine learning, deep learning, natural language processing, computer vision, reinforcement learning, and more — all with different methods, strengths, and limitations.</li>
+        <li><strong>AI is not neutral.</strong> Every AI system reflects the choices of its creators: what data to train on, what outcomes to optimize for, whose feedback to incorporate. These choices encode values, whether intentionally or not.</li>
+      </ul>
+
+      <div class="box key-term">
+        <div class="box-title">📚 Key Terms</div>
+        <p><strong>AI (Artificial Intelligence):</strong> Software that performs tasks requiring human-level judgment. A deliberately broad term covering many different approaches.</p>
+        <p><strong>Narrow AI (ANI):</strong> AI systems that excel at one specific task. All current AI is narrow.</p>
+        <p><strong>AGI (Artificial General Intelligence):</strong> Theoretical AI that can learn to do any intellectual task humans can. Does not yet exist.</p>
+        <p><strong>Superintelligence:</strong> Theoretical AI exceeding human intelligence across all domains. Still science fiction.</p>
+        <p><strong>Algorithm:</strong> A set of step-by-step instructions that a computer follows to accomplish a task. AI is built from algorithms.</p>
+      </div>
+
+      <div class="box fun-fact">
+        <div class="box-title">🎉 The Name "Artificial Intelligence"</div>
+        <p>
+          The term "Artificial Intelligence" was coined in 1956 by computer scientist
+          <strong>John McCarthy</strong> at the Dartmouth Conference. He later said he regretted the
+          name — it was too grandiose and misleading. He preferred "computational intelligence."
+          The marketing-friendly name stuck. We are still living with its consequences.
+        </p>
+      </div>
+
+      <div class="summary">
+        <h4>Chapter Summary</h4>
+        <ul>
+          <li>AI has no single agreed definition. A useful working definition: software that performs tasks normally requiring human judgment.</li>
+          <li>Narrow AI (what we have) is expert in one domain. AGI (what we don't have) would be generally intelligent. Superintelligence is theoretical.</li>
+          <li>We define intelligence in human terms — which is why AI impresses us most when it does human things.</li>
+          <li>AI is not magic, not sentient, not conscious (as far as we know), not infallible, and not a single technology.</li>
+          <li>The term was coined in 1956. The confusion started immediately.</li>
+        </ul>
+      </div>
+
+      <div class="exercises">
+        <h3>Exercises</h3>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 1.1 — Reflect</div>
+          <p>In your own words, explain the difference between Narrow AI and AGI. Give one example of each that was not in this chapter.</p>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 1.2 — Observe</div>
+          <p>List three AI systems you interacted with today (or this week). For each one, describe what it does and why you would classify it as Narrow AI rather than AGI.</p>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 1.3 — Quiz</div>
+          <p>Who coined the term "Artificial Intelligence" in 1956?</p>
+          <div class="interactive-exercise">
+            <input type="text" id="q1-3" placeholder="First and last name..." />
+            <button onclick="checkAnswer('q1-3','out1-3','john mccarthy')">Check Answer</button>
+            <div class="exercise-output" id="out1-3"></div>
+          </div>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 1.4 — Think</div>
+          <p>Is a chess engine intelligent? Make the strongest case for "yes" and then the strongest case for "no." Which do you find more convincing, and why?</p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <a href="../introduction.html">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-title">Introduction</span>
+        </a>
+        <a href="chapter-2.html" class="next">
+          <span class="nav-label">Next →</span>
+          <span class="nav-title">Chapter 2: The History of AI</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+</div>
+<button class="menu-btn" aria-label="Open menu">☰</button>
+<script src="../../assets/nav.js"></script>
+</body>
+</html>

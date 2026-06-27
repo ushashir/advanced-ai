@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 10: LLMs — Understanding AI — From Zero to Builder</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})()</script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../../index.html"><div class="book-title">Understanding AI</div><div class="book-subtitle">From Zero to Builder</div></a></div>
+    <nav>
+      <div class="nav-part"><a href="../toc.html">📖 Table of Contents</a><a href="../introduction.html">Introduction</a><a href="../about-author.html">About the Author</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 1 — What is AI?</div><a href="../part-1/chapter-1.html">Ch 1 · What is AI?</a><a href="../part-1/chapter-2.html">Ch 2 · History of AI</a><a href="../part-1/chapter-3.html">Ch 3 · AI in the Real World</a><a href="../part-1/exercises.html">Part 1 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 2 — Philosophy &amp; Ethics</div><a href="../part-2/chapter-4.html">Ch 4 · The Turing Test</a><a href="../part-2/chapter-5.html">Ch 5 · Consciousness &amp; AI</a><a href="../part-2/chapter-6.html">Ch 6 · Bias &amp; Fairness</a><a href="../part-2/chapter-7.html">Ch 7 · AI Safety</a><a href="../part-2/exercises.html">Part 2 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 3 — How AI Works</div><a href="../part-3/chapter-8.html">Ch 8 · Machine Learning</a><a href="../part-3/chapter-9.html">Ch 9 · Neural Networks</a><a href="../part-3/chapter-10.html">Ch 10 · LLMs</a><a href="../part-3/chapter-11.html">Ch 11 · Transformers</a><a href="../part-3/chapter-12.html">Ch 12 · Training a Model</a><a href="../part-3/exercises.html">Part 3 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 4 — Building with AI</div><a href="../part-4/chapter-13.html">Ch 13 · RAG</a><a href="../part-4/chapter-14.html">Ch 14 · AI Agents</a><a href="../part-4/chapter-15.html">Ch 15 · Prompt Engineering</a><a href="../part-4/chapter-16.html">Ch 16 · AI APIs &amp; SDKs</a><a href="../part-4/exercises.html">Part 4 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 5 — The AI World</div><a href="../part-5/chapter-17.html">Ch 17 · AI Data Centres</a><a href="../part-5/chapter-18.html">Ch 18 · Claude, ChatGPT &amp; Gemini</a><a href="../part-5/chapter-19.html">Ch 19 · Regulation &amp; Compliance</a><a href="../part-5/chapter-20.html">Ch 20 · The Future of AI</a><a href="../part-5/conclusion.html">Conclusion</a></div>
+    </nav>
+  </aside>
+
+  <div class="content-wrapper">
+    <main class="content">
+
+      <div class="chapter-header">
+        <div class="chapter-tag part-3">Part 3 · Chapter 10</div>
+        <h1>Large Language Models — The Minds Behind ChatGPT and Claude</h1>
+        <p class="chapter-intro">An LLM is a neural network trained on enormous amounts of text. It doesn't understand language — or maybe it does. We're not entirely sure.</p>
+      </div>
+
+      <div class="learn-box">
+        <h4>What you'll learn</h4>
+        <ul>
+          <li>What a language model is — and how "predicting the next word" creates intelligence</li>
+          <li>Tokens — the actual units LLMs process</li>
+          <li>Pre-training, fine-tuning, and RLHF</li>
+          <li>Emergent capabilities — abilities nobody trained for</li>
+          <li>The context window and why it matters</li>
+          <li>Hallucinations — what they are and why they happen</li>
+        </ul>
+      </div>
+
+      <h2>What is a Language Model?</h2>
+      <p>
+        A <strong>language model</strong> is a system trained to predict the probability of
+        sequences of text — specifically, what word (or token) is most likely to come next,
+        given everything that came before.
+      </p>
+      <p>
+        Think of it this way: "The capital of France is ___". A language model assigns
+        probabilities to all possible next words. "Paris" gets a very high probability.
+        "London" gets a low probability. "Sandwich" gets near zero.
+      </p>
+      <p>
+        This might sound mundane. But here's the remarkable thing: to predict the next word
+        accurately across all topics, across all styles, across all languages — you have to
+        develop an extraordinarily rich model of how the world works. To predict that Paris
+        follows "capital of France," you need to know geography. To predict the next word
+        in a Python function, you need to understand programming logic. To predict the
+        continuation of a story, you need to understand human motivation and narrative structure.
+      </p>
+      <p>
+        <em>Predicting the next word, done well enough and at scale enough, produces something
+        that looks a lot like understanding.</em>
+      </p>
+
+      <div class="box analogy">
+        <div class="box-title">🎯 The World's Best Autocomplete</div>
+        <p>
+          An LLM is like the most statistically sophisticated autocomplete ever built —
+          trained on essentially all the text humans have ever written. Your phone's autocomplete
+          learns your typing patterns. An LLM learns the patterns of all human knowledge,
+          expressed in language. At some point, the complexity of those patterns becomes
+          indistinguishable from comprehension.
+        </p>
+      </div>
+
+      <h2>Tokens, Not Words</h2>
+      <p>
+        LLMs don't process words directly. They operate on <strong>tokens</strong> — subword
+        chunks that are a compromise between letters and full words.
+      </p>
+      <p>
+        "unbelievable" might be split into ["un", "believ", "able"] — three tokens.
+        "ChatGPT" might be one token. " Lagos" might be one or two tokens.
+        Common English words are usually single tokens; rare words, technical terms,
+        and non-English words are often split into multiple tokens.
+      </p>
+      <p>
+        Why tokenize? Because vocabulary size affects model parameters. With pure word-level
+        tokenization, you'd need a separate embedding for every word in every language —
+        millions of entries. Subword tokenization gives a manageable vocabulary (~50,000 tokens)
+        that can still represent any text.
+      </p>
+      <p>
+        This matters practically because model limits (context window, pricing) are measured
+        in tokens, not words. Roughly: 1 token ≈ 0.75 English words, or about 100 tokens
+        per typical paragraph.
+        <br>Explore tokenization: <a href="https://platform.openai.com/tokenizer" target="_blank">platform.openai.com/tokenizer</a>
+      </p>
+
+      <h2>Pre-training — Learning from the Entire Internet</h2>
+      <p>
+        <strong>Pre-training</strong> is the first and largest phase of building an LLM.
+        The model is trained on an enormous dataset of text — web pages (Common Crawl),
+        Wikipedia, books, code, academic papers — typically terabytes of text.
+      </p>
+      <p>
+        The task is self-supervised: predict the next token. No human labels are needed —
+        the text itself provides the supervision. The model just reads and predicts,
+        reads and predicts, billions of times, across billions of parameters.
+      </p>
+      <p>
+        GPT-3 used 45TB of compressed text and 175 billion parameters. Claude and GPT-4
+        are significantly larger. Pre-training for models this size takes weeks to months
+        on thousands of GPUs and costs tens to hundreds of millions of dollars.
+      </p>
+
+      <h2>Fine-tuning — Specialization</h2>
+      <p>
+        A pre-trained model knows a lot about language and the world — but it's not yet
+        a helpful assistant. It will complete your text in ways that might be incoherent,
+        offensive, or unhelpful, because it's just doing next-token prediction on all
+        kinds of internet text.
+      </p>
+      <p>
+        <strong>Fine-tuning</strong> trains the model further on a smaller, curated dataset
+        of examples — in the format you want. Chat fine-tuning uses examples of instructions
+        followed by helpful responses. Coding fine-tuning uses examples of programming problems
+        and correct solutions. This shapes the model's behaviour without changing its underlying
+        knowledge.
+      </p>
+
+      <h2>RLHF — Teaching Helpfulness</h2>
+      <p>
+        After fine-tuning, <strong>RLHF (Reinforcement Learning from Human Feedback)</strong>
+        refines the model to align with human preferences:
+      </p>
+      <ol>
+        <li>Generate multiple responses to prompts.</li>
+        <li>Human raters rank the responses from best to worst.</li>
+        <li>Train a "reward model" to predict human preferences.</li>
+        <li>Use reinforcement learning to train the LLM to produce responses the reward model likes.</li>
+      </ol>
+      <p>
+        This is how ChatGPT, Claude, and Gemini became not just knowledgeable but genuinely
+        helpful — following instructions, avoiding harmful outputs, being honest about uncertainty.
+      </p>
+
+      <h2>Emergent Capabilities</h2>
+      <p>
+        One of the most surprising phenomena in LLM development is <strong>emergent capabilities</strong>:
+        abilities that appear suddenly as models scale up, without anyone explicitly training for them.
+      </p>
+      <ul>
+        <li><strong>Few-shot learning:</strong> Small models require many examples to do a task. Large models can do a task correctly after seeing just two or three examples in the prompt — or no examples at all.</li>
+        <li><strong>Chain-of-thought reasoning:</strong> Large models spontaneously produce step-by-step reasoning when asked to solve complex problems, dramatically improving accuracy.</li>
+        <li><strong>Code generation:</strong> Models trained primarily on text can write competent code in dozens of programming languages.</li>
+        <li><strong>Multi-step arithmetic:</strong> Appears around GPT-3 scale, not before.</li>
+      </ul>
+      <p>
+        These emergent capabilities are not fully understood. They suggest that "just predicting
+        text" at scale produces something more than the sum of its training parts.
+      </p>
+
+      <h2>The Context Window</h2>
+      <p>
+        The <strong>context window</strong> is the maximum amount of text an LLM can process
+        at once — the amount it can "see" when generating a response. Think of it as working
+        memory: the model can only attend to information within this window.
+      </p>
+      <table>
+        <thead><tr><th>Model</th><th>Context Window</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-3 (2020)</td><td>4,096 tokens (~3,000 words)</td></tr>
+          <tr><td>GPT-4 (2023)</td><td>128,000 tokens (~96,000 words)</td></tr>
+          <tr><td>Claude 3 (2024)</td><td>200,000 tokens (~150,000 words)</td></tr>
+          <tr><td>Gemini 1.5 Pro</td><td>1,000,000 tokens (~750,000 words)</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Larger context windows allow processing entire books, long codebases, or extended
+        conversations — opening up applications impossible with smaller windows.
+      </p>
+
+      <h2>Hallucinations</h2>
+      <p>
+        LLMs <strong>hallucinate</strong> — they generate confident, plausible-sounding
+        text that is factually wrong. Made-up citations. Non-existent laws. Incorrect
+        historical dates. Wrong medical information stated with certainty.
+      </p>
+      <p>
+        This is not "lying" in the human sense. It is a consequence of how LLMs work:
+        they predict the next token based on patterns, not by retrieving facts from a database.
+        When patterns point toward a confident-sounding answer, the model produces that answer —
+        regardless of whether it's true.
+      </p>
+
+      <div class="box analogy">
+        <div class="box-title">🎯 The Exam Guesser</div>
+        <p>
+          Hallucinations happen because LLMs are trained to produce fluent, contextually
+          appropriate text — not to only say things they "know." They're like a student
+          who hasn't studied enough: when they don't know an answer, they don't leave the
+          box blank. They write something that sounds like the right kind of answer —
+          confident, well-formed, wrong.
+        </p>
+      </div>
+
+      <p>
+        Mitigations: RAG (Chapter 13) grounds responses in retrieved facts. Prompting
+        the model to express uncertainty helps. Retrieval-augmented fact-checking.
+        But hallucinations remain a fundamental challenge in current LLMs.
+      </p>
+
+      <div class="box tip">
+        <div class="box-title">💡 Key Resources</div>
+        <ul>
+          <li>Anthropic's Claude docs: <a href="https://docs.anthropic.com/" target="_blank">docs.anthropic.com</a></li>
+          <li>OpenAI's platform docs: <a href="https://platform.openai.com/docs/" target="_blank">platform.openai.com/docs</a></li>
+          <li>Hugging Face NLP Course: <a href="https://huggingface.co/learn/nlp-course" target="_blank">huggingface.co/learn/nlp-course</a></li>
+        </ul>
+      </div>
+
+      <div class="summary">
+        <h4>Chapter Summary</h4>
+        <ul>
+          <li>A language model predicts the next token given previous tokens. Done at scale, this produces remarkable capabilities.</li>
+          <li>LLMs use tokens (subword units), not whole words. ~1 token ≈ 0.75 English words.</li>
+          <li>Pre-training on massive text datasets is followed by fine-tuning and RLHF to make models helpful and safe.</li>
+          <li>Emergent capabilities — few-shot learning, reasoning, code generation — appear unpredictably at scale.</li>
+          <li>The context window is the model's working memory. It has grown dramatically: from 4K tokens (GPT-3) to 1M tokens (Gemini 1.5 Pro).</li>
+          <li>Hallucinations are confident wrong answers — a structural consequence of how LLMs work, not intentional deception.</li>
+        </ul>
+      </div>
+
+      <div class="exercises">
+        <h3>Exercises</h3>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 10.1 — Tokenize</div>
+          <p>Go to <a href="https://platform.openai.com/tokenizer" target="_blank">platform.openai.com/tokenizer</a> and tokenize these phrases. Count the tokens: (a) "Hello, world!", (b) "Ushahemba Shir", (c) "ifeoma" (d) a full paragraph of your own text. What patterns do you notice about how different words are tokenized?</p>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 10.2 — Quiz</div>
+          <p>What is the term for when an LLM confidently generates factually incorrect information?</p>
+          <div class="interactive-exercise">
+            <input type="text" id="q10-2" placeholder="..." />
+            <button onclick="checkAnswer('q10-2','out10-2','hallucination', 'Hallucination — the model produces fluent but factually wrong text.')">Check Answer</button>
+            <div class="exercise-output" id="out10-2"></div>
+          </div>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 10.3 — Test It</div>
+          <p>Ask Claude or ChatGPT a factual question you know the answer to — something specific (a historical date, a technical specification, a local fact about your city). Check if the answer is correct. If it's wrong, note how confident it sounds. Repeat 5 times.</p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <a href="chapter-9.html">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-title">Chapter 9: Neural Networks</span>
+        </a>
+        <a href="chapter-11.html" class="next">
+          <span class="nav-label">Next →</span>
+          <span class="nav-title">Chapter 11: Transformers</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+</div>
+<button class="menu-btn" aria-label="Open menu">☰</button>
+<script src="../../assets/nav.js"></script>
+</body>
+</html>

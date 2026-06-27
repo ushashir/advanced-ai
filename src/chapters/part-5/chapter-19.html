@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 19: Regulation &amp; Compliance — Understanding AI — From Zero to Builder</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})()</script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../../index.html"><div class="book-title">Understanding AI</div><div class="book-subtitle">From Zero to Builder</div></a></div>
+    <nav>
+      <div class="nav-part"><a href="../toc.html">📖 Table of Contents</a><a href="../introduction.html">Introduction</a><a href="../about-author.html">About the Author</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 1 — What is AI?</div><a href="../part-1/chapter-1.html">Ch 1 · What is AI?</a><a href="../part-1/chapter-2.html">Ch 2 · History of AI</a><a href="../part-1/chapter-3.html">Ch 3 · AI in the Real World</a><a href="../part-1/exercises.html">Part 1 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 2 — Philosophy &amp; Ethics</div><a href="../part-2/chapter-4.html">Ch 4 · The Turing Test</a><a href="../part-2/chapter-5.html">Ch 5 · Consciousness &amp; AI</a><a href="../part-2/chapter-6.html">Ch 6 · Bias &amp; Fairness</a><a href="../part-2/chapter-7.html">Ch 7 · AI Safety</a><a href="../part-2/exercises.html">Part 2 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 3 — How AI Works</div><a href="../part-3/chapter-8.html">Ch 8 · Machine Learning</a><a href="../part-3/chapter-9.html">Ch 9 · Neural Networks</a><a href="../part-3/chapter-10.html">Ch 10 · LLMs</a><a href="../part-3/chapter-11.html">Ch 11 · Transformers</a><a href="../part-3/chapter-12.html">Ch 12 · Training a Model</a><a href="../part-3/exercises.html">Part 3 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 4 — Building with AI</div><a href="../part-4/chapter-13.html">Ch 13 · RAG</a><a href="../part-4/chapter-14.html">Ch 14 · AI Agents</a><a href="../part-4/chapter-15.html">Ch 15 · Prompt Engineering</a><a href="../part-4/chapter-16.html">Ch 16 · AI APIs &amp; SDKs</a><a href="../part-4/exercises.html">Part 4 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 5 — The AI World</div><a href="../part-5/chapter-17.html">Ch 17 · AI Data Centres</a><a href="../part-5/chapter-18.html">Ch 18 · Claude, ChatGPT &amp; Gemini</a><a href="../part-5/chapter-19.html">Ch 19 · Regulation &amp; Compliance</a><a href="../part-5/chapter-20.html">Ch 20 · The Future of AI</a><a href="../part-5/conclusion.html">Conclusion</a></div>
+    </nav>
+  </aside>
+
+  <div class="content-wrapper">
+    <main class="content">
+
+      <div class="chapter-header">
+        <div class="chapter-tag part-5">Part 5 · Chapter 19</div>
+        <h1>Regulation &amp; Compliance — The Rules Being Written Right Now</h1>
+        <p class="chapter-intro">Governments worldwide are scrambling to regulate AI. If you build AI products, these rules will affect you — wherever you are.</p>
+      </div>
+
+      <div class="learn-box">
+        <h4>What you'll learn</h4>
+        <ul>
+          <li>Why AI regulation is difficult and why it matters</li>
+          <li>The EU AI Act — the world's first comprehensive AI law</li>
+          <li>US approach: NIST AI RMF and executive orders</li>
+          <li>China's AI regulations</li>
+          <li>Africa's emerging AI policy landscape</li>
+          <li>What compliance means for developers</li>
+        </ul>
+      </div>
+
+      <h2>Why Regulation Is Hard</h2>
+      <p>
+        AI regulation faces challenges unlike any previous technology regulation:
+      </p>
+      <ul>
+        <li><strong>Speed:</strong> Capabilities advance faster than legislative cycles. A law drafted for GPT-3 is outdated by GPT-5.</li>
+        <li><strong>Opacity:</strong> Even builders don't fully understand why large models behave as they do. It's hard to regulate something you can't fully explain.</li>
+        <li><strong>Global distribution:</strong> A model trained in the US, hosted in Ireland, accessed by a user in Kenya — whose laws apply?</li>
+        <li><strong>Dual-use:</strong> The same capability (voice synthesis) enables accessibility tools and deepfake fraud.</li>
+        <li><strong>Competitive pressure:</strong> Countries fear that heavy regulation disadvantages their domestic AI industry relative to less-regulated rivals.</li>
+      </ul>
+
+      <h2>The EU AI Act</h2>
+      <p>
+        The European Union's AI Act entered into force in August 2024 — the world's first
+        comprehensive, legally binding AI regulation. It takes a <strong>risk-based</strong> approach:
+      </p>
+      <table>
+        <thead><tr><th>Risk Level</th><th>Examples</th><th>Requirements</th></tr></thead>
+        <tbody>
+          <tr><td>Unacceptable Risk</td><td>Social scoring, subliminal manipulation, real-time biometric surveillance in public</td><td><strong>Banned entirely</strong></td></tr>
+          <tr><td>High Risk</td><td>AI in healthcare, hiring, credit scoring, critical infrastructure, education, law enforcement</td><td>Mandatory conformity assessment, human oversight, documentation, transparency</td></tr>
+          <tr><td>Limited Risk</td><td>Chatbots, deepfakes, emotion recognition</td><td>Transparency obligations (must disclose it's AI)</td></tr>
+          <tr><td>Minimal Risk</td><td>Spam filters, video games, AI in Netflix recommendations</td><td>No specific obligations</td></tr>
+        </tbody>
+      </table>
+      <p>
+        General-purpose AI (GPAI) models like GPT-4, Claude, and Gemini have specific
+        obligations: technical documentation, compliance with copyright law, and transparency
+        about training data. Models with "systemic risk" (> 10^25 FLOPs training compute)
+        face additional requirements: adversarial testing, incident reporting, cybersecurity measures.
+      </p>
+      <p>
+        Fines: up to €35 million or 7% of global annual turnover — whichever is higher.
+      </p>
+
+      <div class="box tip">
+        <div class="box-title">💡 EU AI Act Documentation</div>
+        <p>
+          Official text: <a href="https://artificialintelligenceact.eu/" target="_blank">artificialintelligenceact.eu</a><br>
+          European Commission AI Office: <a href="https://digital-strategy.ec.europa.eu/en/policies/european-approach-artificial-intelligence" target="_blank">digital-strategy.ec.europa.eu</a>
+        </p>
+      </div>
+
+      <h2>The US Approach</h2>
+      <p>
+        The United States has taken a lighter, more voluntary approach (as of 2024-2025):
+      </p>
+      <ul>
+        <li><strong>Executive Order on AI (October 2023):</strong> Required developers of the most powerful AI systems to share safety test results with the government. Directed agencies to develop AI safety standards. Not a law — can be reversed by the next administration.</li>
+        <li><strong>NIST AI Risk Management Framework (AI RMF):</strong> Voluntary guidance for organizations on how to manage AI risks. Four functions: Govern, Map, Measure, Manage. Widely referenced by US companies as a baseline. <a href="https://www.nist.gov/system/files/documents/2023/01/26/AI%20RMF%20Playbook%20Draft.pdf" target="_blank">NIST AI RMF</a></li>
+        <li><strong>State-level laws:</strong> California, New York, and other states have proposed or passed sector-specific AI laws (especially around automated hiring decisions and deepfakes).</li>
+        <li><strong>FTC enforcement:</strong> Existing FTC authority over deceptive practices is being applied to AI: false claims about AI capabilities, discriminatory AI-driven decisions, privacy violations.</li>
+      </ul>
+
+      <h2>China's AI Regulations</h2>
+      <p>
+        China has taken a more sector-specific, proactive approach:
+      </p>
+      <ul>
+        <li><strong>Algorithm Recommendation Regulations (2022):</strong> Rules governing recommendation algorithms (social media, e-commerce) — must allow users to opt out, prohibit reinforcing addiction.</li>
+        <li><strong>Deep Synthesis Regulations (2023):</strong> Deepfakes and synthetic media must be watermarked and labelled. Content generation platforms must verify user identities.</li>
+        <li><strong>Generative AI Regulations (2023):</strong> Providers of generative AI services in China must: apply for a license, conduct security assessments, ensure content aligns with "socialist core values," label AI-generated content.</li>
+      </ul>
+
+      <h2>Africa's Emerging AI Policy</h2>
+      <p>
+        Africa is at the beginning of its AI regulatory journey:
+      </p>
+      <ul>
+        <li><strong>African Union:</strong> The AU adopted the Continental AI Policy Framework in 2024 — a non-binding document setting principles (human rights, inclusive development, data sovereignty).</li>
+        <li><strong>Nigeria:</strong> Nigeria's National Information Technology Development Agency (NITDA) released a National AI Strategy in 2024. The Nigeria Data Protection Act (2023) has implications for AI that processes personal data.</li>
+        <li><strong>Kenya:</strong> Kenya's National AI Strategy focuses on agriculture, healthcare, and government services. The Data Protection Act 2019 is the key privacy law.</li>
+        <li><strong>Rwanda:</strong> Known for a progressive digital policy stance. Rwanda AI Policy emphasizes AI for economic development and public services.</li>
+        <li><strong>South Africa:</strong> Draft National AI Policy Framework. Strong existing data protection law (POPIA).</li>
+      </ul>
+      <p>
+        The risk for Africa: regulations are being designed elsewhere (EU, US) with different contexts.
+        African developers and policymakers must engage with these global conversations or risk having
+        standards imposed that don't reflect African realities, data environments, or economic constraints.
+      </p>
+
+      <h2>What Compliance Means for Developers</h2>
+      <p>
+        If you build AI products, here's what you need to think about:
+      </p>
+      <ul>
+        <li><strong>Know your risk category:</strong> Is your AI application high-risk (healthcare, hiring, credit)? If so, EU AI Act compliance requires documentation, testing, and human oversight even before going live.</li>
+        <li><strong>Transparency:</strong> Users must know they're interacting with AI. Label chatbots, synthetic content, and AI-generated decisions.</li>
+        <li><strong>Data protection:</strong> AI training on personal data triggers GDPR (EU), Nigeria Data Protection Act, POPIA (South Africa), etc. Privacy impact assessments may be required.</li>
+        <li><strong>Audit trails:</strong> For high-stakes decisions (loan approvals, hiring), log your inputs, model version, and outputs. You may need to explain decisions.</li>
+        <li><strong>Human oversight:</strong> High-risk AI systems must allow meaningful human review. Fully automated decisions in sensitive domains are restricted or prohibited.</li>
+      </ul>
+
+      <div class="box warning">
+        <div class="box-title">⚠️ GDPR and AI Training</div>
+        <p>
+          Training AI on personal data without a lawful basis under GDPR (consent, legitimate interest, etc.) is illegal in the EU. If your training data includes emails, user profiles, or other personal data from EU residents, you need legal advice before proceeding. This is an area of active enforcement.
+        </p>
+      </div>
+
+      <div class="box key-term">
+        <div class="box-title">📚 Key Terms</div>
+        <p><strong>EU AI Act:</strong> The world's first comprehensive AI regulation, using a risk-based approach. In force August 2024.</p>
+        <p><strong>NIST AI RMF:</strong> US National Institute of Standards and Technology AI Risk Management Framework — voluntary guidance for AI risk governance.</p>
+        <p><strong>GDPR:</strong> General Data Protection Regulation — EU data privacy law with major implications for AI training and deployment.</p>
+        <p><strong>High-Risk AI:</strong> Under the EU AI Act, AI systems used in healthcare, hiring, credit, education, law enforcement — subject to strict requirements.</p>
+        <p><strong>NITDA:</strong> Nigeria's National Information Technology Development Agency — the body leading Nigeria's national AI policy.</p>
+      </div>
+
+      <div class="summary">
+        <h4>Chapter Summary</h4>
+        <ul>
+          <li>AI regulation is hard because capabilities outpace legislation, models are opaque, and the technology is globally distributed.</li>
+          <li>The EU AI Act (2024) is the most comprehensive: bans unacceptable uses, imposes strict requirements on high-risk AI, and light obligations on general-purpose models.</li>
+          <li>The US uses a lighter approach: executive orders, voluntary frameworks (NIST AI RMF), and existing agency enforcement rather than new laws.</li>
+          <li>China has proactive, sector-specific regulations including deepfake labelling, algorithm transparency, and licensing for generative AI services.</li>
+          <li>Africa is developing national AI strategies, with Nigeria, Kenya, Rwanda, and South Africa leading. Existing data protection laws (NDPA, POPIA) already apply to AI.</li>
+          <li>For builders: identify your risk category, label AI interactions, maintain audit trails, ensure lawful data processing, and design in human oversight.</li>
+        </ul>
+      </div>
+
+      <div class="exercises">
+        <h3>Exercises</h3>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 19.1 — Risk Classification</div>
+          <p>Using the EU AI Act framework, classify these applications: (a) AI that reads resumes and ranks candidates; (b) AI that recommends Nollywood movies; (c) AI that analyzes X-rays and suggests diagnoses; (d) an AI chatbot for mental health support; (e) AI that detects fraud in bank transactions. For each: what risk level, and what obligations does that imply?</p>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 19.2 — Quiz</div>
+          <p>Under the EU AI Act, what is the maximum financial penalty for violations involving prohibited AI practices?</p>
+          <div class="interactive-exercise">
+            <input type="text" id="q19-2" placeholder="Amount..." />
+            <button onclick="checkAnswer('q19-2','out19-2','35 million', '€35 million or 7% of global annual turnover — whichever is higher — for the most serious violations.')">Check Answer</button>
+            <div class="exercise-output" id="out19-2"></div>
+          </div>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 19.3 — Nigeria Compliance</div>
+          <p>You're building an AI hiring tool for Nigerian companies. Research the Nigeria Data Protection Act (2023). What obligations does it impose on AI that processes job applicants' personal data? Would you need to conduct a Data Protection Impact Assessment? Who regulates this?</p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <a href="chapter-18.html">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-title">Chapter 18: Claude, ChatGPT &amp; Gemini</span>
+        </a>
+        <a href="chapter-20.html" class="next">
+          <span class="nav-label">Next →</span>
+          <span class="nav-title">Chapter 20: The Future of AI</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+</div>
+<button class="menu-btn" aria-label="Open menu">☰</button>
+<script src="../../assets/nav.js"></script>
+</body>
+</html>

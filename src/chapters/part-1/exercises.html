@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Part 1 Exercises — Understanding AI — From Zero to Builder</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})()</script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../../index.html"><div class="book-title">Understanding AI</div><div class="book-subtitle">From Zero to Builder</div></a></div>
+    <nav>
+      <div class="nav-part"><a href="../toc.html">📖 Table of Contents</a><a href="../introduction.html">Introduction</a><a href="../about-author.html">About the Author</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 1 — What is AI?</div><a href="../part-1/chapter-1.html">Ch 1 · What is AI?</a><a href="../part-1/chapter-2.html">Ch 2 · History of AI</a><a href="../part-1/chapter-3.html">Ch 3 · AI in the Real World</a><a href="../part-1/exercises.html">Part 1 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 2 — Philosophy &amp; Ethics</div><a href="../part-2/chapter-4.html">Ch 4 · The Turing Test</a><a href="../part-2/chapter-5.html">Ch 5 · Consciousness &amp; AI</a><a href="../part-2/chapter-6.html">Ch 6 · Bias &amp; Fairness</a><a href="../part-2/chapter-7.html">Ch 7 · AI Safety</a><a href="../part-2/exercises.html">Part 2 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 3 — How AI Works</div><a href="../part-3/chapter-8.html">Ch 8 · Machine Learning</a><a href="../part-3/chapter-9.html">Ch 9 · Neural Networks</a><a href="../part-3/chapter-10.html">Ch 10 · LLMs</a><a href="../part-3/chapter-11.html">Ch 11 · Transformers</a><a href="../part-3/chapter-12.html">Ch 12 · Training a Model</a><a href="../part-3/exercises.html">Part 3 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 4 — Building with AI</div><a href="../part-4/chapter-13.html">Ch 13 · RAG</a><a href="../part-4/chapter-14.html">Ch 14 · AI Agents</a><a href="../part-4/chapter-15.html">Ch 15 · Prompt Engineering</a><a href="../part-4/chapter-16.html">Ch 16 · AI APIs &amp; SDKs</a><a href="../part-4/exercises.html">Part 4 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 5 — The AI World</div><a href="../part-5/chapter-17.html">Ch 17 · AI Data Centres</a><a href="../part-5/chapter-18.html">Ch 18 · Claude, ChatGPT &amp; Gemini</a><a href="../part-5/chapter-19.html">Ch 19 · Regulation &amp; Compliance</a><a href="../part-5/chapter-20.html">Ch 20 · The Future of AI</a><a href="../part-5/conclusion.html">Conclusion</a></div>
+    </nav>
+  </aside>
+
+  <div class="content-wrapper">
+    <main class="content">
+
+      <div class="chapter-header">
+        <div class="chapter-tag part-1">Part 1</div>
+        <h1>Part 1 Exercises</h1>
+        <p class="chapter-intro">Consolidation exercises for Chapters 1–3: What is AI, the History of AI, and AI in the Real World.</p>
+      </div>
+
+      <div class="exercises">
+        <h3>Part 1 — What is AI?</h3>
+
+        <div class="exercise">
+          <div class="exercise-num">Exercise P1.1 — Define It</div>
+          <p>Write your own definition of Artificial Intelligence in two sentences. Then ask someone who hasn't read this book to define it and compare. What assumptions does each definition reveal?</p>
+        </div>
+
+        <div class="exercise">
+          <div class="exercise-num">Exercise P1.2 — Classify</div>
+          <p>For each item below, classify it as: (a) Not AI, (b) Narrow AI, or (c) Possibly AGI. Explain your reasoning for each.</p>
+          <ul>
+            <li>A thermostat that learns your temperature preferences</li>
+            <li>A spam filter trained on millions of emails</li>
+            <li>Google Maps with real-time traffic routing</li>
+            <li>A robot that can assemble one specific type of car part</li>
+            <li>ChatGPT discussing philosophy, writing code, and translating languages</li>
+            <li>A theoretical AI that can self-improve its own architecture</li>
+          </ul>
+        </div>
+
+        <div class="exercise">
+          <div class="exercise-num">Exercise P1.3 — Quiz: AI Term</div>
+          <p>What do we call an AI that can only do one specific task well?</p>
+          <div class="interactive-exercise">
+            <input type="text" id="qp1-3" placeholder="___ AI..." />
+            <button onclick="checkAnswer('qp1-3','outp1-3','narrow ai', 'Narrow AI is the correct term — all current AI systems are narrow.')">Check Answer</button>
+            <div class="exercise-output" id="outp1-3"></div>
+          </div>
+        </div>
+
+        <div class="exercise">
+          <div class="exercise-num">Exercise P1.4 — History Quiz</div>
+          <p>What is the name of the architecture introduced in the 2017 paper "Attention Is All You Need" that powers virtually all modern AI?</p>
+          <div class="interactive-exercise">
+            <input type="text" id="qp1-4" placeholder="The ___ architecture..." />
+            <button onclick="checkAnswer('qp1-4','outp1-4','transformer', 'The Transformer architecture is the foundation of GPT, Claude, Gemini, and most other modern AI.')">Check Answer</button>
+            <div class="exercise-output" id="outp1-4"></div>
+          </div>
+        </div>
+
+        <div class="exercise">
+          <div class="exercise-num">Exercise P1.5 — Real World</div>
+          <p>Pick one of the industries from Chapter 3 (healthcare, finance, agriculture, education, etc.). Research one specific AI product or deployment in that industry. Write a paragraph describing: what it does, what data it uses, what problem it solves, and what its limitations might be.</p>
+        </div>
+
+        <div class="exercise">
+          <div class="exercise-num">Exercise P1.6 — Africa Context</div>
+          <p>Chapter 3 mentions that Africa risks becoming a consumer of AI built elsewhere. What are two concrete steps that an African government, university, or tech company could take to change this? What would you build if you had access to a team of 10 engineers and a modest budget?</p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <a href="chapter-3.html">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-title">Chapter 3: AI in the Real World</span>
+        </a>
+        <a href="../part-2/chapter-4.html" class="next">
+          <span class="nav-label">Next →</span>
+          <span class="nav-title">Chapter 4: The Turing Test</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+</div>
+<button class="menu-btn" aria-label="Open menu">☰</button>
+<script src="../../assets/nav.js"></script>
+</body>
+</html>

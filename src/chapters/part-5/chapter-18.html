@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 18: Claude, ChatGPT &amp; Gemini — Understanding AI — From Zero to Builder</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})()</script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../../index.html"><div class="book-title">Understanding AI</div><div class="book-subtitle">From Zero to Builder</div></a></div>
+    <nav>
+      <div class="nav-part"><a href="../toc.html">📖 Table of Contents</a><a href="../introduction.html">Introduction</a><a href="../about-author.html">About the Author</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 1 — What is AI?</div><a href="../part-1/chapter-1.html">Ch 1 · What is AI?</a><a href="../part-1/chapter-2.html">Ch 2 · History of AI</a><a href="../part-1/chapter-3.html">Ch 3 · AI in the Real World</a><a href="../part-1/exercises.html">Part 1 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 2 — Philosophy &amp; Ethics</div><a href="../part-2/chapter-4.html">Ch 4 · The Turing Test</a><a href="../part-2/chapter-5.html">Ch 5 · Consciousness &amp; AI</a><a href="../part-2/chapter-6.html">Ch 6 · Bias &amp; Fairness</a><a href="../part-2/chapter-7.html">Ch 7 · AI Safety</a><a href="../part-2/exercises.html">Part 2 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 3 — How AI Works</div><a href="../part-3/chapter-8.html">Ch 8 · Machine Learning</a><a href="../part-3/chapter-9.html">Ch 9 · Neural Networks</a><a href="../part-3/chapter-10.html">Ch 10 · LLMs</a><a href="../part-3/chapter-11.html">Ch 11 · Transformers</a><a href="../part-3/chapter-12.html">Ch 12 · Training a Model</a><a href="../part-3/exercises.html">Part 3 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 4 — Building with AI</div><a href="../part-4/chapter-13.html">Ch 13 · RAG</a><a href="../part-4/chapter-14.html">Ch 14 · AI Agents</a><a href="../part-4/chapter-15.html">Ch 15 · Prompt Engineering</a><a href="../part-4/chapter-16.html">Ch 16 · AI APIs &amp; SDKs</a><a href="../part-4/exercises.html">Part 4 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 5 — The AI World</div><a href="../part-5/chapter-17.html">Ch 17 · AI Data Centres</a><a href="../part-5/chapter-18.html">Ch 18 · Claude, ChatGPT &amp; Gemini</a><a href="../part-5/chapter-19.html">Ch 19 · Regulation &amp; Compliance</a><a href="../part-5/chapter-20.html">Ch 20 · The Future of AI</a><a href="../part-5/conclusion.html">Conclusion</a></div>
+    </nav>
+  </aside>
+
+  <div class="content-wrapper">
+    <main class="content">
+
+      <div class="chapter-header">
+        <div class="chapter-tag part-5">Part 5 · Chapter 18</div>
+        <h1>Claude, ChatGPT, Gemini &amp; the Open-Source Challengers</h1>
+        <p class="chapter-intro">There are now dozens of powerful AI models. This chapter introduces the major players — their origins, philosophies, strengths, and how to choose between them.</p>
+      </div>
+
+      <div class="learn-box">
+        <h4>What you'll learn</h4>
+        <ul>
+          <li>The major labs: Anthropic, OpenAI, Google DeepMind, Meta AI, Mistral</li>
+          <li>Each model's architecture philosophy and differentiating focus</li>
+          <li>How to compare models: benchmarks and their limits</li>
+          <li>Open-weight models: Llama 3, Mistral, Command R, Falcon</li>
+          <li>Multimodal AI: vision, voice, and beyond text</li>
+          <li>How to choose the right model for your use case</li>
+        </ul>
+      </div>
+
+      <h2>The Major Labs</h2>
+
+      <div class="box model-card">
+        <div class="box-title">🤖 Anthropic — Claude</div>
+        <p><strong>Founded:</strong> 2021 by Dario Amodei, Daniela Amodei, and others who left OpenAI</p>
+        <p><strong>Philosophy:</strong> Safety-first. Constitutional AI and RLHF. Mission is "AI safety and beneficial AI." Anthropic publishes extensive safety research and model welfare studies.</p>
+        <p><strong>Models:</strong> Claude Haiku (fast, cheap) · Claude Sonnet (balanced) · Claude Opus (most capable)</p>
+        <p><strong>Strengths:</strong> Long context (200K tokens), careful reasoning, coding, instruction following, reduced sycophancy. Known for being direct rather than flattering users.</p>
+        <p><strong>Multimodal:</strong> Vision (image understanding). No native voice output as of writing.</p>
+        <p><strong>Docs:</strong> <a href="https://docs.anthropic.com/" target="_blank">docs.anthropic.com</a></p>
+      </div>
+
+      <div class="box model-card">
+        <div class="box-title">🤖 OpenAI — GPT-4 / ChatGPT</div>
+        <p><strong>Founded:</strong> 2015 (Sam Altman, Elon Musk, Greg Brockman, Ilya Sutskever, others). Became famous with ChatGPT launch November 2022.</p>
+        <p><strong>Philosophy:</strong> Capability-first with safety research. "AGI for the benefit of humanity" mission, with ongoing tension between commercial and non-profit origins. Major Microsoft investment.</p>
+        <p><strong>Models:</strong> GPT-4o (multimodal flagship) · GPT-4o-mini (efficient) · o1 / o3 (reasoning models with extended thinking)</p>
+        <p><strong>Strengths:</strong> Broadest ecosystem, DALL-E image generation, Whisper speech recognition, deep Microsoft integration (Copilot). Widest developer adoption.</p>
+        <p><strong>Multimodal:</strong> Vision, voice (real-time), image generation (DALL-E), speech-to-text (Whisper).</p>
+        <p><strong>Docs:</strong> <a href="https://platform.openai.com/docs/" target="_blank">platform.openai.com/docs</a></p>
+      </div>
+
+      <div class="box model-card">
+        <div class="box-title">🤖 Google DeepMind — Gemini</div>
+        <p><strong>Founded:</strong> DeepMind (2010, UK), Google Brain merged into Google DeepMind (2023).</p>
+        <p><strong>Philosophy:</strong> Deep integration with Google's search, productivity, and cloud products. Largest context window. Natively multimodal from the ground up.</p>
+        <p><strong>Models:</strong> Gemini 1.5 Flash (fast) · Gemini 1.5 Pro (1M context) · Gemini Ultra (most capable)</p>
+        <p><strong>Strengths:</strong> Massive context window (1M tokens — entire codebases or books), Google ecosystem integration, strong multilingual capabilities, YouTube/Search/Maps integration.</p>
+        <p><strong>Multimodal:</strong> Text, image, audio, video input natively.</p>
+        <p><strong>Docs:</strong> <a href="https://ai.google.dev/gemini-api/docs" target="_blank">ai.google.dev/gemini-api/docs</a></p>
+      </div>
+
+      <div class="box model-card">
+        <div class="box-title">🤖 Meta AI — Llama</div>
+        <p><strong>Founded:</strong> Meta's AI research (FAIR) began 2013. Llama open-weight series started 2023.</p>
+        <p><strong>Philosophy:</strong> Open-weights. Release model weights publicly — enabling anyone to download, run, fine-tune, and modify. Controversial but democratizing.</p>
+        <p><strong>Models:</strong> Llama 3 (8B, 70B, 405B parameters), Code Llama, Llama Guard</p>
+        <p><strong>Strengths:</strong> Free to run locally. Full control, privacy, no API costs. Community has built enormous ecosystem of fine-tunes and tools. Runs on consumer hardware (8B model).</p>
+        <p><strong>Docs:</strong> <a href="https://llama.meta.com/" target="_blank">llama.meta.com</a> · <a href="https://huggingface.co/meta-llama" target="_blank">huggingface.co/meta-llama</a></p>
+      </div>
+
+      <div class="box model-card">
+        <div class="box-title">🤖 Mistral AI</div>
+        <p><strong>Founded:</strong> 2023 (Paris) by former Meta and DeepMind researchers. Raised €385M at $6B valuation in 2024.</p>
+        <p><strong>Philosophy:</strong> European alternative. Open-weight releases of efficient models. "AI for everyone." French-language leader.</p>
+        <p><strong>Models:</strong> Mistral 7B · Mixtral 8×7B (mixture-of-experts) · Mistral Large · Command R+</p>
+        <p><strong>Strengths:</strong> Exceptional efficiency — Mistral 7B outperforms much larger models on benchmarks. Mixtral uses Mixture-of-Experts (MoE) for efficient inference. Strong European language support.</p>
+        <p><strong>Docs:</strong> <a href="https://docs.mistral.ai/" target="_blank">docs.mistral.ai</a></p>
+      </div>
+
+      <h2>Benchmarks — And Their Limits</h2>
+      <p>
+        Models are compared on standardized benchmarks:
+      </p>
+      <table>
+        <thead><tr><th>Benchmark</th><th>What It Measures</th></tr></thead>
+        <tbody>
+          <tr><td>MMLU</td><td>Massive Multitask Language Understanding — 57 subjects from law to physics</td></tr>
+          <tr><td>HumanEval</td><td>Code generation — can the model write correct Python functions?</td></tr>
+          <tr><td>MATH</td><td>Competition-level mathematics problems</td></tr>
+          <tr><td>GSM8K</td><td>Grade-school math word problems</td></tr>
+          <tr><td>HellaSwag</td><td>Common-sense reasoning and sentence completion</td></tr>
+          <tr><td>GPQA</td><td>Graduate-level PhD questions in science</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Benchmarks are useful indicators but imperfect:
+      </p>
+      <ul>
+        <li>Models may be fine-tuned on benchmark data ("contamination").</li>
+        <li>Benchmarks measure academic tasks — not "does this write good marketing copy for a Lagos startup."</li>
+        <li>Benchmark performance and vibes/real-world usefulness often diverge.</li>
+        <li>The best model for you depends on your specific task, language, cost constraints, and latency needs.</li>
+      </ul>
+
+      <h2>Choosing the Right Model</h2>
+      <table>
+        <thead><tr><th>Use Case</th><th>Good Choices</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Complex reasoning / long documents</td><td>Claude Opus, GPT-4o, Gemini 1.5 Pro</td><td>Largest context, strongest reasoning</td></tr>
+          <tr><td>Fast, cheap, high-volume</td><td>Claude Haiku, GPT-4o-mini, Gemini Flash, Mistral 7B</td><td>Low cost per token, fast latency</td></tr>
+          <tr><td>Local / private deployment</td><td>Llama 3, Mistral, Phi-3</td><td>Run on your hardware, data never leaves</td></tr>
+          <tr><td>Coding</td><td>Claude Sonnet/Opus, GPT-4o, Code Llama</td><td>Strong code understanding and generation</td></tr>
+          <tr><td>Image understanding</td><td>Claude (vision), GPT-4o, Gemini</td><td>Multimodal input support</td></tr>
+          <tr><td>European languages</td><td>Mistral</td><td>Founded in France, strong European training data</td></tr>
+          <tr><td>African language support</td><td>Emerging: AfroLLMs, community fine-tunes via Hugging Face</td><td>Masakhane community, university research projects</td></tr>
+        </tbody>
+      </table>
+
+      <div class="box tip">
+        <div class="box-title">💡 Comparing Models</div>
+        <ul>
+          <li>LMSYS Chatbot Arena (human preference rankings): <a href="https://chat.lmsys.org/" target="_blank">chat.lmsys.org</a></li>
+          <li>Hugging Face Open LLM Leaderboard: <a href="https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard" target="_blank">huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard</a></li>
+          <li>Artificial Analysis (pricing and performance): <a href="https://artificialanalysis.ai/" target="_blank">artificialanalysis.ai</a></li>
+        </ul>
+      </div>
+
+      <div class="summary">
+        <h4>Chapter Summary</h4>
+        <ul>
+          <li>Anthropic (Claude): safety-first, long context, careful reasoning. OpenAI (GPT): broadest ecosystem, most widely adopted. Google (Gemini): natively multimodal, 1M context, Google ecosystem. Meta (Llama): open-weight, free to run locally. Mistral: European, efficient, strong MoE architecture.</li>
+          <li>Benchmarks measure academic performance — not your specific use case. Test on your actual tasks.</li>
+          <li>Choose by: cost, context length, latency, privacy requirements, multimodal needs, language support.</li>
+          <li>For African language AI: Masakhane community and emerging African LLM research are the key resources.</li>
+        </ul>
+      </div>
+
+      <div class="exercises">
+        <h3>Exercises</h3>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 18.1 — Model Comparison</div>
+          <p>Pick a task you care about (writing, coding, analysis, translation). Send the same prompt to at least two different models (use free tiers). Compare the responses. Which is better, and why specifically? What would change your choice for a production application?</p>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 18.2 — Quiz</div>
+          <p>Which AI model family releases its weights publicly, allowing anyone to download and run the model locally?</p>
+          <div class="interactive-exercise">
+            <input type="text" id="q18-2" placeholder="Model family name..." />
+            <button onclick="checkAnswer('q18-2','out18-2','llama', 'Llama — Meta\'s open-weight series. Llama 2 and Llama 3 are freely downloadable and can be fine-tuned.')">Check Answer</button>
+            <div class="exercise-output" id="out18-2"></div>
+          </div>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 18.3 — African AI</div>
+          <p>Visit <a href="https://www.masakhane.io/" target="_blank">masakhane.io</a> and <a href="https://huggingface.co/Davlan" target="_blank">huggingface.co/Davlan</a>. What languages are covered? What models exist for Yoruba, Igbo, Hausa, or Swahili? What gaps exist, and what would it take to build good AI for these languages?</p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <a href="chapter-17.html">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-title">Chapter 17: AI Data Centres</span>
+        </a>
+        <a href="chapter-19.html" class="next">
+          <span class="nav-label">Next →</span>
+          <span class="nav-title">Chapter 19: Regulation &amp; Compliance</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+</div>
+<button class="menu-btn" aria-label="Open menu">☰</button>
+<script src="../../assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 11: Transformers — Understanding AI — From Zero to Builder</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})()</script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../../index.html"><div class="book-title">Understanding AI</div><div class="book-subtitle">From Zero to Builder</div></a></div>
+    <nav>
+      <div class="nav-part"><a href="../toc.html">📖 Table of Contents</a><a href="../introduction.html">Introduction</a><a href="../about-author.html">About the Author</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 1 — What is AI?</div><a href="../part-1/chapter-1.html">Ch 1 · What is AI?</a><a href="../part-1/chapter-2.html">Ch 2 · History of AI</a><a href="../part-1/chapter-3.html">Ch 3 · AI in the Real World</a><a href="../part-1/exercises.html">Part 1 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 2 — Philosophy &amp; Ethics</div><a href="../part-2/chapter-4.html">Ch 4 · The Turing Test</a><a href="../part-2/chapter-5.html">Ch 5 · Consciousness &amp; AI</a><a href="../part-2/chapter-6.html">Ch 6 · Bias &amp; Fairness</a><a href="../part-2/chapter-7.html">Ch 7 · AI Safety</a><a href="../part-2/exercises.html">Part 2 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 3 — How AI Works</div><a href="../part-3/chapter-8.html">Ch 8 · Machine Learning</a><a href="../part-3/chapter-9.html">Ch 9 · Neural Networks</a><a href="../part-3/chapter-10.html">Ch 10 · LLMs</a><a href="../part-3/chapter-11.html">Ch 11 · Transformers</a><a href="../part-3/chapter-12.html">Ch 12 · Training a Model</a><a href="../part-3/exercises.html">Part 3 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 4 — Building with AI</div><a href="../part-4/chapter-13.html">Ch 13 · RAG</a><a href="../part-4/chapter-14.html">Ch 14 · AI Agents</a><a href="../part-4/chapter-15.html">Ch 15 · Prompt Engineering</a><a href="../part-4/chapter-16.html">Ch 16 · AI APIs &amp; SDKs</a><a href="../part-4/exercises.html">Part 4 Exercises</a></div>
+      <div class="nav-part"><div class="nav-part-title">Part 5 — The AI World</div><a href="../part-5/chapter-17.html">Ch 17 · AI Data Centres</a><a href="../part-5/chapter-18.html">Ch 18 · Claude, ChatGPT &amp; Gemini</a><a href="../part-5/chapter-19.html">Ch 19 · Regulation &amp; Compliance</a><a href="../part-5/chapter-20.html">Ch 20 · The Future of AI</a><a href="../part-5/conclusion.html">Conclusion</a></div>
+    </nav>
+  </aside>
+
+  <div class="content-wrapper">
+    <main class="content">
+
+      <div class="chapter-header">
+        <div class="chapter-tag part-3">Part 3 · Chapter 11</div>
+        <h1>Transformers — The Architecture That Changed Everything</h1>
+        <p class="chapter-intro">In 2017, a paper called "Attention Is All You Need" changed AI forever. The architecture it described powers almost every modern AI system.</p>
+      </div>
+
+      <div class="learn-box">
+        <h4>What you'll learn</h4>
+        <ul>
+          <li>Why RNNs failed for long sequences and how Transformers solved it</li>
+          <li>The core idea of attention — every token looking at every other token</li>
+          <li>Self-attention explained with a real example</li>
+          <li>Multi-head attention, positional encoding, and encoder-decoder architectures</li>
+          <li>Why Transformers scale so well with more compute</li>
+          <li>How GPT, BERT, and Claude all descend from the same architecture</li>
+        </ul>
+      </div>
+
+      <h2>Before Transformers — The RNN Problem</h2>
+      <p>
+        Before 2017, sequence processing (text, speech, time series) relied on
+        Recurrent Neural Networks (RNNs) and their variants. RNNs processed sequences
+        one token at a time, passing a "hidden state" forward as they went. To understand
+        word 100, the network had to first process words 1 through 99, with information
+        about early words potentially fading through many steps.
+      </p>
+      <p>
+        This created two problems: <strong>speed</strong> (sequential processing can't
+        be parallelized) and <strong>long-range dependencies</strong>.
+        Consider: "The trophy was awarded to the runner who had the fastest time,
+        beating seven other competitors, because <em>she</em> ran brilliantly."
+        Who does "she" refer to? By word 20+, the RNN's hidden state had
+        blended and faded so much that correctly resolving the reference was unreliable.
+      </p>
+
+      <h2>The 2017 Paper — "Attention Is All You Need"</h2>
+      <p>
+        In December 2017, eight researchers at Google Brain and Google Research
+        published a paper that started a revolution. Its authors included Ashish Vaswani,
+        Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan Gomez,
+        Łukasz Kaiser, and Illia Polosukhin. Their paper proposed eliminating recurrence
+        entirely — replacing it with a mechanism called <strong>attention</strong>.
+      </p>
+      <p>
+        The key claim of the title: you don't need recurrence. You don't need convolutions.
+        Attention alone is sufficient to build powerful sequence models.
+      </p>
+
+      <div class="box research">
+        <div class="box-title">📄 The Paper</div>
+        <p>
+          "Attention Is All You Need" — Vaswani et al. (2017)<br>
+          <a href="https://arxiv.org/abs/1706.03762" target="_blank">arxiv.org/abs/1706.03762</a><br>
+          One of the most influential papers in the history of machine learning.
+          Now has tens of thousands of citations.
+        </p>
+      </div>
+
+      <h2>The Core Idea: Attention</h2>
+      <p>
+        In an attention mechanism, every token in a sequence can directly attend to
+        every other token — simultaneously. The network doesn't process tokens in order;
+        it processes all of them in parallel, and each one "looks at" all the others
+        to decide which are most relevant for understanding it.
+      </p>
+
+      <div class="box analogy">
+        <div class="box-title">🎯 Reading with a Highlighter</div>
+        <p>
+          Attention is like reading a sentence with a highlighter for each word.
+          For the word "she" in "Maria won the race because she ran fastest," attention
+          highlights "Maria" brightly and "race" a little, and "the" barely at all.
+          For each word, the model figures out which other words are most important
+          for understanding that word — and attends to them proportionally.
+          This happens for all words simultaneously, in one pass.
+        </p>
+      </div>
+
+      <h2>Self-Attention Explained</h2>
+      <p>
+        Here's how self-attention works step by step (conceptually):
+      </p>
+      <ol>
+        <li>For each token, create three vectors: a <strong>Query</strong> (what am I looking for?), a <strong>Key</strong> (what do I contain?), and a <strong>Value</strong> (what information do I carry?).</li>
+        <li>For each token, compute its Query's dot product with every other token's Key. This gives a score: how relevant is each token to the current one?</li>
+        <li>Apply softmax to turn scores into weights that sum to 1 (attention weights).</li>
+        <li>Take a weighted sum of all Value vectors, using the attention weights. This gives each token a new representation — influenced by all other tokens proportionally to their relevance.</li>
+      </ol>
+      <p>
+        Example: in "the animal didn't cross the street because <strong>it</strong> was too tired" —
+        the attention for "it" would give high weight to "animal" (the referent) and lower weight
+        to "street" (a plausible but wrong alternative). The model learns which words to pay
+        attention to through training.
+      </p>
+
+      <h2>Multi-Head Attention</h2>
+      <p>
+        A single attention "head" captures one type of relationship. <strong>Multi-head attention</strong>
+        runs multiple attention operations in parallel — each "head" potentially specializing
+        in different relationship types. One head might track grammatical subject-verb agreement.
+        Another might track semantic similarity. Another might track coreference (what "it" refers to).
+      </p>
+      <p>
+        GPT-3 uses 96 attention heads across 96 layers. Each head can potentially learn a
+        different aspect of language.
+      </p>
+
+      <h2>Positional Encoding</h2>
+      <p>
+        RNNs inherently know token order because they process left to right. Transformers
+        process all tokens simultaneously — so they have no inherent notion of order.
+        <strong>Positional encodings</strong> solve this: a vector encoding each position
+        (1st, 2nd, 3rd...) is added to each token embedding before attention. This tells
+        the model where each token sits in the sequence.
+      </p>
+
+      <h2>Encoder-Decoder, Encoder-Only, Decoder-Only</h2>
+      <p>
+        The original Transformer had an encoder (to understand input) and a decoder (to generate output).
+        Different architectures use different parts:
+      </p>
+      <table>
+        <thead><tr><th>Architecture</th><th>Type</th><th>Use Case</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>Encoder-only</td><td>Understands text</td><td>Classification, embeddings</td><td>BERT, RoBERTa</td></tr>
+          <tr><td>Decoder-only</td><td>Generates text</td><td>Language generation, chat</td><td>GPT-4, Claude, Llama</td></tr>
+          <tr><td>Encoder-decoder</td><td>Both</td><td>Translation, summarization</td><td>T5, BART, original Transformer</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Most modern chat AI (ChatGPT, Claude, Gemini) use decoder-only Transformers:
+        they generate text token by token, each new token attending to all previous tokens.
+      </p>
+
+      <h2>Why Transformers Scale</h2>
+      <p>
+        Transformers have one extraordinary property that RNNs lacked: they are
+        <strong>highly parallelizable</strong>. Because all tokens are processed simultaneously
+        (no sequential dependency), you can run training across thousands of GPUs simultaneously.
+        More compute, bigger model, better data → better performance. This scaling law is the
+        engine of the entire modern AI revolution.
+      </p>
+      <p>
+        Researchers discovered (Kaplan et al., 2020) that LLM performance scales predictably
+        with the product of compute, data, and model size. This predictability allowed AI labs
+        to plan investments in training runs and reliably expect performance improvements —
+        something impossible with previous architectures.
+      </p>
+
+      <div class="box fun-fact">
+        <div class="box-title">🎉 Where Are They Now?</div>
+        <p>
+          The eight authors of "Attention Is All You Need" have since scattered to lead some
+          of the most important AI companies: Aidan Gomez co-founded Cohere, Noam Shazeer
+          co-founded Character.AI, Jakob Uszkoreit co-founded Inceptive. The paper that
+          started the modern AI era was written by people who then went on to build it.
+        </p>
+      </div>
+
+      <div class="summary">
+        <h4>Chapter Summary</h4>
+        <ul>
+          <li>RNNs processed sequences one step at a time — slow and poor at long-range dependencies. Transformers process all tokens simultaneously.</li>
+          <li>Attention allows every token to "look at" every other token and weight them by relevance — solving the long-range dependency problem.</li>
+          <li>Multi-head attention runs multiple parallel attention operations, each potentially capturing different linguistic relationships.</li>
+          <li>Positional encodings add order information because Transformers process tokens in parallel with no inherent sense of position.</li>
+          <li>Most modern LLMs (GPT, Claude, Llama, Gemini) are decoder-only Transformers: they generate text one token at a time, each attending to all previous tokens.</li>
+          <li>Transformers scale predictably — more compute + more data = better performance — which is what drives the modern AI race.</li>
+        </ul>
+      </div>
+
+      <div class="exercises">
+        <h3>Exercises</h3>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 11.1 — Attention</div>
+          <p>For the sentence "The bank beside the river was flooded," which words would you expect the word "bank" to attend to most heavily? How would the context change if the sentence were "The bank rejected my loan application"?</p>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 11.2 — Quiz</div>
+          <p>What year was the "Attention Is All You Need" paper published?</p>
+          <div class="interactive-exercise">
+            <input type="text" id="q11-2" placeholder="Year..." />
+            <button onclick="checkAnswer('q11-2','out11-2','2017')">Check Answer</button>
+            <div class="exercise-output" id="out11-2"></div>
+          </div>
+        </div>
+        <div class="exercise">
+          <div class="exercise-num">Exercise 11.3 — Architecture</div>
+          <p>GPT-4, Claude, and Llama are all decoder-only Transformers. BERT is encoder-only. Explain in one paragraph why you would use an encoder-only model for sentiment analysis but a decoder-only model for a chatbot.</p>
+        </div>
+      </div>
+
+      <div class="chapter-nav">
+        <a href="chapter-10.html">
+          <span class="nav-label">← Previous</span>
+          <span class="nav-title">Chapter 10: LLMs</span>
+        </a>
+        <a href="chapter-12.html" class="next">
+          <span class="nav-label">Next →</span>
+          <span class="nav-title">Chapter 12: Training a Model</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+</div>
+<button class="menu-btn" aria-label="Open menu">☰</button>
+<script src="../../assets/nav.js"></script>
+</body>
+</html>
